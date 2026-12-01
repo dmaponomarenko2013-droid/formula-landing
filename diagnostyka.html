@@ -21,6 +21,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})
 // ті самі назви подій, що й на kviz.html, — щоб цифри порівнювались
 const POSLANO={};
 function podiya(nazva,dani){
+  try{ if(new URLSearchParams(location.search).has('demo')) return; }catch(e){}
   if(POSLANO[nazva]) return; POSLANO[nazva]=1;
   try{ if(window.fbq) fbq('track',nazva,dani||{}); }catch(e){}
   try{ if(window.clarity) clarity('set','krok',nazva); }catch(e){}
@@ -684,6 +685,9 @@ const API='https://worker-production-0a51.up.railway.app';
 const TOKEN=new URLSearchParams(location.search).get('t')||'';
 // номер заявки батька: прийшов у посиланні, яке він передав дитині
 const LEAD=+(new URLSearchParams(location.search).get('lead')||0)||null;
+/* ?demo=1 — показати тест без контактів: нічого не зберігає й не
+   шле в Pixel. Потрібно, щоб Валентина Іванівна подивилась завдання. */
+const DEMO=new URLSearchParams(location.search).has('demo');
 
 /* мітка джерела: G_s<канал>[_c<id>] — той самий вигляд, що в решті воронки */
 const FZ_SOURCE=(()=>{
@@ -703,6 +707,7 @@ const EKRANY=['s-start','s-profile','s-self','s-test','s-result'];
 // Результат летить у воркер у фоні. Якщо не долетить — людина все одно
 // бачить свій бал, сторінка через це не ламається.
 async function nadislaty(dodatkovo){
+  if(DEMO) return;
   const r=stan.ostanniy;
   if(!r) return;
   const vidpovidi={};
@@ -947,7 +952,7 @@ $('#f-level').addEventListener('click',e=>{
 });
 /* Прийшов прямим посиланням — контактів ще немає, треба спитати.
    Прийшов із квіза (?lead=N) — вони вже у нас, мовчимо. */
-const PYTAEM_KONTAKT=!LEAD;
+const PYTAEM_KONTAKT=!LEAD&&!DEMO;
 if(PYTAEM_KONTAKT) $('#f-kontakt').hidden=false;
 
 function kontaktOk(){
