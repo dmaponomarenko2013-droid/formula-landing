@@ -707,7 +707,6 @@ const EKRANY=['s-start','s-profile','s-self','s-test','s-result'];
 // Результат летить у воркер у фоні. Якщо не долетить — людина все одно
 // бачить свій бал, сторінка через це не ламається.
 async function nadislaty(dodatkovo){
-  if(DEMO) return;
   const r=stan.ostanniy;
   if(!r) return;
   const vidpovidi={};
@@ -719,10 +718,11 @@ async function nadislaty(dodatkovo){
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify(Object.assign({
         diag_id:stan.diagId||null, lead_id:LEAD||stan.leadId||null,
-        imya:stan.profil.imya||'', telefon:stan.profil.telefon||'',
+        imya:DEMO?'ВИКЛАДАЧ — НЕ ДЗВОНИТИ':(stan.profil.imya||''),
+        telefon:DEMO?'':(stan.profil.telefon||''),
         token:TOKEN, meta_bal:stan.profil.meta||null,
         riven:stan.profil.riven||'', samo:stan.samo, vidpovidi,
-        source:stan.profil.source||FZ_SOURCE||'',
+        source:DEMO?'demo_vykladach':(stan.profil.source||FZ_SOURCE||''),
         hvylyn:stan.pochatok?Math.round((Date.now()-stan.pochatok)/60000):null,
         url:location.href.slice(0,512),
         rezultat:{nabrano:r.nabrano, max_balu:MAX_TESTU,
