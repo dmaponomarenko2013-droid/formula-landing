@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Імітаційний тест НМТ · математика — Формула знань</title>
+<meta name="description" content="Імітація блоку НМТ з математики: 22 завдання, 60 хвилин, миттєвий результат і розбір.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{
+  --ink:#120807; --wine:#2A1412; --wine-2:#45201A; --wine-3:#5E2A20;
+  --gold:#D9A94C; --gold-br:#F3CE7E; --gold-hi:#FFE3A8;
+  --cream:#F6EEE2; --muted:#BBA396;
+  --line:rgba(217,169,76,.22);
+  --good:#7FBF6A; --warn:#E8B44C; --bad:#D9705C;
+  --disp:'Unbounded',system-ui,sans-serif;
+  --body:'Manrope',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{
+  background:
+    radial-gradient(1100px 620px at 50% -10%,rgba(217,169,76,.13),transparent 66%),
+    radial-gradient(700px 400px at 90% 20%,rgba(94,42,32,.5),transparent 70%),
+    var(--ink);
+  color:var(--cream); font-family:var(--body); line-height:1.55; min-height:100%;
+}
+.wrap{max-width:760px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(16px,3vw,30px)}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(25px,5.4vw,38px);letter-spacing:-.02em}
+h2{font-size:clamp(19px,3.6vw,25px)}
+h3{font-size:clamp(17px,3.2vw,21px);font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--gold-br)}
+
+/* шапка */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mark{font-family:var(--disp);font-size:13px;letter-spacing:.08em;color:var(--gold-br);
+  text-transform:uppercase;font-weight:600}
+.timer{font-family:var(--disp);font-size:16px;color:var(--cream);
+  font-variant-numeric:tabular-nums;padding:5px 12px;border-radius:10px;
+  border:1px solid var(--line);background:rgba(18,8,7,.5)}
+.timer.low{color:#fff;border-color:var(--bad);background:rgba(217,112,92,.18)}
+
+.barbox{height:5px;border-radius:99px;background:rgba(246,238,226,.1);overflow:hidden;margin-bottom:18px}
+#bar{height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-hi));transition:width .35s}
+
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3.4vw,24px);
+  background:linear-gradient(160deg,rgba(69,32,26,.45),rgba(18,8,7,.5));margin-bottom:16px}
+.tag{display:inline-block;font-family:var(--disp);font-size:11.5px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--gold-br);border:1px solid var(--line);
+  border-radius:99px;padding:4px 11px;margin-bottom:12px}
+.lead{color:var(--muted);font-size:15.5px}
+
+/* поля */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:13px;color:var(--muted);font-weight:700}
+input,select{font:inherit;color:var(--cream);background:rgba(18,8,7,.55);
+  border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+input:focus,select:focus{outline:2px solid var(--gold-br);outline-offset:1px}
+select option{background:var(--wine);color:var(--cream)}
+
+/* кнопки */
+.btn{font-family:var(--disp);font-weight:600;font-size:15px;cursor:pointer;
+  border-radius:13px;padding:13px 22px;border:1px solid var(--gold);
+  background:linear-gradient(135deg,var(--gold),var(--gold-br));color:var(--wine);
+  transition:transform .18s,filter .18s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.btn.ghost{background:transparent;color:var(--gold-br);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row .grow{flex:1 1 auto}
+
+/* варіанти відповіді */
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+  padding:13px 15px;border-radius:13px;border:1px solid var(--line);cursor:pointer;
+  background:rgba(246,238,226,.04);color:var(--cream);font:inherit;font-size:15.5px;
+  transition:border-color .22s,background .22s,transform .18s}
+.opt:hover{border-color:rgba(217,169,76,.5);background:rgba(246,238,226,.08);transform:translateX(3px)}
+.opt:focus-visible{outline:2px solid var(--gold-br);outline-offset:2px}
+.opt[aria-pressed="true"]{border-color:var(--gold);
+  background:linear-gradient(135deg,rgba(217,169,76,.22),rgba(217,169,76,.07))}
+.opt .k{flex:0 0 auto;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);font-family:var(--disp);font-size:12px;color:var(--gold-br)}
+.opt[aria-pressed="true"] .k{background:var(--gold);color:var(--wine);border-color:var(--gold)}
+
+/* відповідність */
+.match{display:flex;flex-direction:column;gap:13px;margin-top:14px}
+.match-col{display:flex;flex-direction:column;gap:7px;padding:14px 16px;border-radius:14px;
+  border:1px solid var(--line);background:rgba(18,8,7,.34)}
+.match-col .ttl{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-weight:800}
+.match-col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.match-col li{display:grid;grid-template-columns:24px 1fr;gap:9px;font-size:15.5px}
+.match-col li b{font-family:var(--disp);color:var(--gold-br);font-size:13px}
+.match-row{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;
+  padding:11px 0;border-top:1px solid var(--line)}
+.match-row:first-of-type{border-top:0}
+.match-row .lbl{font-family:var(--disp);font-size:15px;color:var(--gold-br);width:22px}
+.match-pick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.mb{padding:11px 4px;border-radius:10px;border:1px solid var(--line);cursor:pointer;
+  background:rgba(246,238,226,.04);color:var(--muted);font:inherit;font-weight:800;
+  font-size:14px;transition:all .2s}
+.mb:hover{border-color:rgba(217,169,76,.45);color:var(--cream);transform:translateY(-2px)}
+.mb[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--wine)}
+
+/* навігатор по завданнях */
+.nav{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin-top:4px}
+.nav button{aspect-ratio:1;border-radius:9px;border:1px solid var(--line);cursor:pointer;
+  background:rgba(246,238,226,.04);color:var(--muted);font:inherit;font-weight:800;font-size:13px;
+  transition:all .18s;padding:0}
+.nav button:hover{border-color:var(--gold);color:var(--cream)}
+.nav button.done{background:rgba(217,169,76,.2);color:var(--gold-hi);border-color:rgba(217,169,76,.45)}
+.nav button.here{outline:2px solid var(--gold-br);outline-offset:1px}
+
+/* результат */
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
+.score b{font-family:var(--disp);font-size:clamp(42px,10vw,64px);line-height:1;color:var(--gold-hi)}
+.score span{color:var(--muted);font-size:15px}
+.band{display:inline-block;font-family:var(--disp);font-size:13px;padding:6px 14px;border-radius:99px;
+  border:1px solid var(--line);color:var(--gold-br)}
+.rozbir{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.item{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:rgba(18,8,7,.34)}
+.item.ok{border-color:rgba(127,191,106,.4)}
+.item.no{border-color:rgba(217,112,92,.45)}
+.item .hd{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:7px}
+.item .nm{font-family:var(--disp);font-size:13px;color:var(--gold-br)}
+.item .pts{margin-left:auto;font-family:var(--disp);font-size:13px}
+.item.ok .pts{color:var(--good)} .item.no .pts{color:var(--bad)}
+.item .qq{font-size:15px;margin-bottom:8px}
+.ans{font-size:14.5px;color:var(--muted)}
+.ans b{color:var(--cream);font-weight:700}
+.ans .right{color:var(--good)} .ans .wrong{color:var(--bad)}
+.note{font-size:13.5px;color:var(--muted);margin-top:12px}
+.err{color:var(--bad);font-size:14px;margin-top:10px}
+.katex{font-size:1.04em}
+@media(max-width:420px){
+  .nav{grid-template-columns:repeat(8,1fr)}
+  .match-col li{font-size:14.5px}
+  .opt{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ───────────────────────── 1. старт ───────────────────────── -->
+<section id="s-start">
+  <div class="top"><span class="mark">Формула знань</span>
+    <span class="mark" style="color:var(--muted)">імітація НМТ</span></div>
+
+  <h1>Імітаційний тест НМТ<br>з математики</h1>
+  <p class="lead" style="margin-top:12px">Авторські завдання Валентини Іванівни — лише з тих тем,
+    які ви вже проходили на курсі. Умови як на справжньому НМТ:
+    <b style="color:var(--cream)">22 завдання за 60 хвилин</b>.
+    Проходити можна скільки завгодно разів.</p>
+
+  <div class="card" style="margin-top:20px">
+    <div class="field">
+      <label for="f-variant">Варіант</label>
+      <select id="f-variant"></select>
+    </div>
+    <div class="field">
+      <label for="f-imya">Імʼя та прізвище</label>
+      <input id="f-imya" type="text" autocomplete="name" placeholder="Напишіть як у журналі">
+    </div>
+    <div class="field">
+      <label for="f-grupa">Група</label>
+      <input id="f-grupa" type="text" list="grupy" placeholder="Наприклад: міні-група 3">
+      <datalist id="grupy">
+        <option value="Міні-група 1"><option value="Міні-група 2">
+        <option value="Міні-група 3"><option value="Міні-група 4">
+        <option value="Основний потік">
+      </datalist>
+    </div>
+    <button class="btn" id="go" style="width:100%" disabled>Почати тест →</button>
+    <p class="note">Таймер піде одразу. Перемикатись між завданнями можна вільно,
+      відповіді зберігаються до натискання «Завершити».</p>
+  </div>
+</section>
+
+<!-- ───────────────────────── 2. тест ───────────────────────── -->
+<section id="s-test" hidden>
+  <div class="top">
+    <span class="mark" id="t-hto">—</span>
+    <span class="timer" id="timer">60:00</span>
+  </div>
+  <div class="barbox"><div id="bar"></div></div>
+
+  <div class="card" id="q-card"></div>
+
+  <div class="row" style="margin-bottom:16px">
+    <button class="btn ghost" id="q-prev">← Назад</button>
+    <span class="grow"></span>
+    <button class="btn" id="q-next">Далі →</button>
+  </div>
+
+  <div class="card">
+    <span class="tag">Завдання</span>
+    <div class="nav" id="nav"></div>
+    <div class="row" style="margin-top:16px">
+      <span class="lead grow" id="skilky">—</span>
+      <button class="btn" id="finish">Завершити</button>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── 3. результат ───────────────────────── -->
+<section id="s-rez" hidden>
+  <div class="top"><span class="mark">Результат</span>
+    <span class="mark" id="r-hto" style="color:var(--muted)">—</span></div>
+
+  <div class="card">
+    <span class="tag" id="r-variant">—</span>
+    <div class="score"><b id="r-bal">0</b><span id="r-z">з 0 балів</span></div>
+    <div class="row"><span class="band" id="r-band">—</span>
+      <span class="lead" id="r-chas">—</span></div>
+    <div class="note" id="r-nadislano">—</div>
+  </div>
+
+  <h2 style="margin:22px 0 12px">Розбір</h2>
+  <div class="rozbir" id="r-rozbir"></div>
+
+  <div class="row" style="margin:22px 0 40px">
+    <button class="btn" id="again">Пройти ще раз</button>
+    <button class="btn ghost" id="again-new">Інший варіант</button>
+  </div>
+</section>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+/* ════════════════════════════════════════════════════════════════════
+   ІМІТАЦІЙНИЙ ТЕСТ НМТ · математика
+   Завдання — авторські, Валентина Іванівна. Формули пишемо в $…$,
+   їх малює KaTeX.
+
+   Бали за схемою НМТ:
+     typ 'vybir'        — одна правильна з пʼяти, 1 бал
+     typ 'vidpovidnist' — три пари, по 1 балу за кожну правильну, 3 бали
+     typ 'korotka'      — числова відповідь, 2 бали
+   Щоб додати варіант, допишіть ще один обʼєкт у VARIANTY — більше
+   нічого міняти не треба.
+   ════════════════════════════════════════════════════════════════════ */
+
+const API='https://worker-production-0a51.up.railway.app';
+const BUKVY=['А','Б','В','Г','Д'];
+const HVYLYN=60;                       // як на справжньому НМТ
+
+const VARIANTY=[{
+ id:'v2', nazva:'Варіант 2',
+ pytannya:[
+  {typ:'vybir',q:'Яку цифру потрібно поставити замість зірочки в записі чотирицифрового числа $\\overline{47{*}2}$, щоб воно ділилося націло на 9?',
+   o:['$3$','$4$','$5$','$6$','$8$'],ok:2},
+  {typ:'vybir',q:'Розташуйте числа $a=-1{,}45$, $b=-1{,}409$, $c=-1{,}5$ у порядку зростання.',
+   o:['$a,\\ b,\\ c$','$c,\\ a,\\ b$','$b,\\ a,\\ c$','$c,\\ b,\\ a$','$a,\\ c,\\ b$'],ok:1},
+  {typ:'vybir',q:'Виконайте ділення: $(4{,}8\\cdot10^{7}):(1{,}6\\cdot10^{-2})$',
+   o:['$3\\cdot10^{5}$','$3\\cdot10^{9}$','$3\\cdot10^{-5}$','$0{,}3\\cdot10^{9}$','$3\\cdot10^{-9}$'],ok:1},
+  {typ:'vybir',q:'Спростіть вираз: $(3x^{2}y^{3})^{3}\\cdot(-2xy)$',
+   o:['$-54x^{7}y^{10}$','$-18x^{7}y^{10}$','$54x^{6}y^{9}$','$-54x^{6}y^{4}$','$-6x^{7}y^{10}$'],ok:0},
+  {typ:'vybir',q:'Звільніться від ірраціональності в знаменнику дробу: $\\dfrac{12}{\\sqrt{7}-1}$',
+   o:['$2(\\sqrt{7}+1)$','$2(\\sqrt{7}-1)$','$12(\\sqrt{7}+1)$','$\\sqrt{7}+1$','$6(\\sqrt{7}+1)$'],ok:0},
+  {typ:'vybir',q:'Розкладіть многочлен на множники: $ax-ay+3x-3y$',
+   o:['$(x-y)(a-3)$','$(x+y)(a+3)$','$(x-y)(a+3)$','$(x+y)(a-3)$','$3a(x-y)$'],ok:2},
+  {typ:'vybir',q:'Виконайте віднімання дробів: $\\dfrac{5a}{a-b}-\\dfrac{5b}{a-b}$',
+   o:['$5$','$-5$','$\\dfrac{5(a+b)}{a-b}$','$0$','$\\dfrac{5}{a-b}$'],ok:0},
+  {typ:'vybir',q:'Скільки цілих чисел входить до області допустимих значень виразу $\\log_{4}(5-x)+\\log_{4}(x+1)$?',
+   o:['$4$','$5$','$6$','$7$','безліч'],ok:1},
+  {typ:'vybir',q:'Знайдіть значення виразу: $\\log_{6}4+\\log_{6}9$',
+   o:['$1$','$2$','$6$','$13$','$36$'],ok:1},
+  {typ:'vybir',q:'Спростіть вираз: $\\dfrac{1-\\cos 2\\alpha}{\\sin 2\\alpha}$',
+   o:['$\\operatorname{ctg}\\alpha$','$\\operatorname{tg}\\alpha$','$2\\operatorname{tg}\\alpha$','$\\sin\\alpha$','$\\cos\\alpha$'],ok:1},
+  {typ:'vybir',q:'У сплаві масою 400 г міститься 120 г міді. Який відсотковий вміст міді в цьому сплаві?',
+   o:['$12\\%$','$25\\%$','$30\\%$','$35\\%$','$40\\%$'],ok:2},
+  {typ:'vybir',q:'Подайте у вигляді степеня з основою $b$ (де $b>0$) вираз: $\\sqrt{b\\cdot\\sqrt[3]{b}}$',
+   o:['$b^{1/6}$','$b^{2/3}$','$b^{5/6}$','$b^{4/3}$','$b^{1/5}$'],ok:1},
+  {typ:'vybir',q:'Обчисліть: $\\cos^{2}15^\\circ-\\sin^{2}15^\\circ$',
+   o:['$0{,}5$','$1$','$\\dfrac{\\sqrt{3}}{2}$','$\\dfrac{\\sqrt{2}}{2}$','$0$'],ok:2},
+  {typ:'vybir',q:'Обчисліть значення виразу: $\\left(\\dfrac{1}{3}\\right)^{-2}-16^{0{,}75}+7^{0}$',
+   o:['$0$','$2$','$16$','$-14$','$18$'],ok:1},
+  {typ:'vybir',q:'Із двох міст одночасно назустріч одне одному виїхали два велосипедисти зі швидкостями 14 км/год і 16 км/год. Через скільки годин вони зустрінуться, якщо відстань між містами становить 75 км?',
+   o:['2 год','2,5 год','3 год','3,5 год','4 год'],ok:1},
+
+  {typ:'vidpovidnist',q:'Установіть відповідність між виразом (1–3) та твердженням про його значення (А–Д).',
+   livi:['$\\sqrt{18}\\cdot\\sqrt{2}-11$','$4{,}5\\cdot0{,}4+0{,}2$','$\\sqrt{11}+1$'],
+   pravi:['є цілим відʼємним числом','є простим натуральним числом','є раціональним дробовим числом','є ірраціональним числом','дорівнює нулю'],
+   ok:[0,1,3]},
+  {typ:'vidpovidnist',q:'Установіть відповідність між ірраціональним виразом (1–3) та тотожно рівним йому виразом (А–Д), якщо $x>3$.',
+   livi:['$\\sqrt{(3-x)^{2}}$','$(\\sqrt{x}-3)(\\sqrt{x}+3)$','$\\dfrac{\\sqrt{9x^{2}}}{x}$'],
+   pravi:['$x-9$','$x-3$','$3-x$','$3$','$-3$'],
+   ok:[1,0,3]},
+  {typ:'vidpovidnist',q:'Установіть відповідність між тригонометричним виразом (1–3) та його значенням (А–Д).',
+   livi:['$\\operatorname{tg}\\dfrac{\\pi}{4}+\\operatorname{ctg}\\dfrac{\\pi}{4}$','$2\\cos\\dfrac{\\pi}{6}\\cdot\\sin\\dfrac{\\pi}{3}$','$\\sin\\pi-\\cos 0$'],
+   pravi:['$-1$','$0$','$1{,}5$','$2$','$\\sqrt{3}$'],
+   ok:[3,2,0]},
+
+  {typ:'korotka',q:'Для формування подарункових наборів закупили 96 шоколадок і 144 мандарини. Яку найбільшу кількість однакових наборів можна скласти, щоб використати всі солодощі та фрукти без остачі?',ok:48},
+  {typ:'korotka',q:'Знайдіть значення виразу $\\dfrac{a^{2}-6a+9}{a^{2}-9}:\\dfrac{a-3}{2a+6}$, якщо $a=12{,}5$.',ok:2},
+  {typ:'korotka',q:'Катер пройшов 36 км за течією річки за 1,5 год, а зворотний шлях проти течії — за 2 год. Знайдіть швидкість течії річки (у км/год).',ok:3},
+  {typ:'korotka',q:'Обчисліть значення виразу: $\\log_{2}\\left(\\log_{3}81\\right)+5^{\\,2\\log_{5}3}$',ok:11}
+ ]
+}];
+
+/* скільки балів дає завдання: як на НМТ */
+const BAL={vybir:1,vidpovidnist:3,korotka:2};
+
+const $=s=>document.querySelector(s);
+const mat=el=>{try{renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],
+  throwOnError:false});}catch(e){}};
+
+let V=VARIANTY[0];                      // обраний варіант
+let P=V.pytannya;
+const stan={i:0,vidpovidi:[],pochatok:0,taymer:null,imya:'',grupa:''};
+
+const MAX=()=>P.reduce((s,p)=>s+BAL[p.typ],0);
+
+/* ───────── памʼять браузера: щоб не вписувати імʼя щоразу ───────── */
+function zgadaty(){
+  try{
+    $('#f-imya').value=localStorage.getItem('imit_imya')||'';
+    $('#f-grupa').value=localStorage.getItem('imit_grupa')||'';
+  }catch(e){}
+}
+function zapamyataty(){
+  try{
+    localStorage.setItem('imit_imya',stan.imya);
+    localStorage.setItem('imit_grupa',stan.grupa);
+  }catch(e){}
+}
+
+/* ───────── старт ───────── */
+function budStart(){
+  $('#f-variant').innerHTML=VARIANTY.map((v,k)=>
+    '<option value="'+k+'">'+v.nazva+'</option>').join('');
+  if(VARIANTY.length<2){$('#f-variant').parentElement.hidden=true;$('#again-new').hidden=true;}
+  zgadaty();
+  const perev=()=>{$('#go').disabled=!$('#f-imya').value.trim()||!$('#f-grupa').value.trim();};
+  $('#f-imya').addEventListener('input',perev);
+  $('#f-grupa').addEventListener('input',perev);
+  perev();
+  $('#go').addEventListener('click',pochaty);
+}
+
+function pochaty(){
+  V=VARIANTY[+$('#f-variant').value||0];
+  P=V.pytannya;
+  stan.imya=$('#f-imya').value.trim();
+  stan.grupa=$('#f-grupa').value.trim();
+  stan.i=0; stan.vidpovidi=new Array(P.length).fill(undefined);
+  zapamyataty();
+  $('#t-hto').textContent=stan.imya+' · '+stan.grupa;
+  pokaz('#s-test');
+  budNav(); budPytannya(); startTaymer();
+}
+
+function pokaz(sel){
+  ['#s-start','#s-test','#s-rez'].forEach(s=>$(s).hidden=(s!==sel));
+  scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ───────── одне завдання ───────── */
+function hotovo(i){
+  const p=P[i], v=stan.vidpovidi[i];
+  if(v===undefined) return false;
+  if(p.typ==='vidpovidnist') return Array.isArray(v)&&v.every(x=>x!==null&&x!==undefined);
+  if(p.typ==='korotka') return String(v).trim()!=='';
+  return true;
+}
+
+function budPytannya(){
+  const p=P[stan.i];
+  let telo='<span class="tag">Завдання '+(stan.i+1)+' з '+P.length+
+    ' · '+BAL[p.typ]+(BAL[p.typ]===1?' бал':' бали')+'</span><h3>'+p.q+'</h3>';
+
+  if(p.typ==='vybir'){
+    const ob=stan.vidpovidi[stan.i];
+    telo+='<div class="opts">'+p.o.map((o,k)=>
+      '<button class="opt" type="button" aria-pressed="'+(ob===k)+'" data-k="'+k+'">'+
+      '<span class="k">'+BUKVY[k]+'</span><span>'+o+'</span></button>').join('')+'</div>';
+  }
+  else if(p.typ==='vidpovidnist'){
+    const ob=stan.vidpovidi[stan.i]||[null,null,null];
+    telo+='<div class="match">'+
+      '<div class="match-col"><span class="ttl">Умова</span><ul>'+
+      p.livi.map((l,k)=>'<li><b>'+(k+1)+'</b><span>'+l+'</span></li>').join('')+'</ul></div>'+
+      '<div class="match-col"><span class="ttl">Варіанти</span><ul>'+
+      p.pravi.map((r,k)=>'<li><b>'+BUKVY[k]+'</b><span>'+r+'</span></li>').join('')+'</ul></div>'+
+      '<div>'+p.livi.map((_,k)=>
+        '<div class="match-row"><span class="lbl">'+(k+1)+'</span>'+
+        '<div class="match-pick">'+BUKVY.map((b,j)=>
+          '<button class="mb" type="button" aria-pressed="'+(ob[k]===j)+'" '+
+          'data-row="'+k+'" data-col="'+j+'">'+b+'</button>').join('')+'</div></div>').join('')+
+      '</div></div>';
+  }
+  else{
+    const v=stan.vidpovidi[stan.i]??'';
+    telo+='<div class="field" style="margin-top:14px"><label for="q-in">Відповідь — число</label>'+
+      '<input type="text" id="q-in" inputmode="decimal" autocomplete="off" value="'+v+
+      '" placeholder="наприклад, 12,5"></div>';
+  }
+
+  $('#q-card').innerHTML=telo;
+  mat($('#q-card'));
+
+  if(p.typ==='korotka'){
+    const inp=$('#q-in');
+    inp.addEventListener('input',()=>{stan.vidpovidi[stan.i]=inp.value;onZmina();});
+  }
+  $('#q-prev').disabled=stan.i===0;
+  $('#q-next').disabled=stan.i===P.length-1;
+  $('#bar').style.width=(((stan.i+1)/P.length)*100)+'%';
+  onZmina();
+}
+
+$('#q-card').addEventListener('click',e=>{
+  const o=e.target.closest('.opt');
+  if(o){
+    stan.vidpovidi[stan.i]=+o.dataset.k;
+    $('#q-card').querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed','false'));
+    o.setAttribute('aria-pressed','true');
+    onZmina();
+    if(stan.i<P.length-1) setTimeout(()=>{stan.i++;budPytannya();},220);
+    return;
+  }
+  const m=e.target.closest('.mb');
+  if(m){
+    const r=+m.dataset.row, c=+m.dataset.col;
+    const cur=stan.vidpovidi[stan.i]||[null,null,null];
+    cur[r]=c; stan.vidpovidi[stan.i]=cur;
+    m.parentElement.querySelectorAll('.mb').forEach(b=>b.setAttribute('aria-pressed','false'));
+    m.setAttribute('aria-pressed','true');
+    onZmina();
+  }
+});
+
+function onZmina(){budNav();}
+
+/* ───────── навігатор ───────── */
+function budNav(){
+  $('#nav').innerHTML=P.map((_,k)=>
+    '<button type="button" data-i="'+k+'" class="'+(hotovo(k)?'done ':'')+
+    (k===stan.i?'here':'')+'">'+(k+1)+'</button>').join('');
+  const n=P.filter((_,k)=>hotovo(k)).length;
+  $('#skilky').textContent='Відповіли на '+n+' з '+P.length;
+}
+$('#nav').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  stan.i=+b.dataset.i; budPytannya();
+});
+$('#q-prev').addEventListener('click',()=>{if(stan.i>0){stan.i--;budPytannya();}});
+$('#q-next').addEventListener('click',()=>{if(stan.i<P.length-1){stan.i++;budPytannya();}});
+
+/* ───────── таймер ───────── */
+function startTaymer(){
+  stan.pochatok=Date.now();
+  clearInterval(stan.taymer);
+  const tick=()=>{
+    const l=HVYLYN*60-Math.floor((Date.now()-stan.pochatok)/1000);
+    if(l<=0){clearInterval(stan.taymer);pidbyty(true);return;}
+    $('#timer').textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');
+    $('#timer').classList.toggle('low',l<300);
+  };
+  tick(); stan.taymer=setInterval(tick,1000);
+}
+
+/* ───────── підрахунок ───────── */
+function chyslo(s){
+  const n=parseFloat(String(s).replace(',','.').replace(/\s/g,''));
+  return Number.isFinite(n)?n:null;
+}
+
+function rahuvaty(){
+  let nabrano=0; const detal=[];
+  P.forEach((p,i)=>{
+    const v=stan.vidpovidi[i]; let vzyato=0;
+    if(p.typ==='vybir'){ if(v===p.ok) vzyato=1; }
+    else if(p.typ==='vidpovidnist'){
+      if(Array.isArray(v)) p.ok.forEach((k,j)=>{ if(v[j]===k) vzyato++; });
+    }else{
+      const c=chyslo(v);
+      if(c!==null&&Math.abs(c-p.ok)<1e-9) vzyato=2;
+    }
+    nabrano+=vzyato;
+    detal.push({i:i,vzyato:vzyato,max:BAL[p.typ]});
+  });
+  return {nabrano:nabrano,max:MAX(),detal:detal};
+}
+
+function smuha(vid){
+  if(vid>=90) return 'Чудово — рівень тримаєте';
+  if(vid>=75) return 'Добре, але є куди рости';
+  if(vid>=55) return 'Середньо — варто повторити слабкі теми';
+  return 'Потрібно серйозно повторити';
+}
+
+/* ───────── фініш ───────── */
+function pidbyty(chasVyjshov){
+  clearInterval(stan.taymer);
+  const nevidpovily=P.filter((_,k)=>!hotovo(k)).length;
+  if(!chasVyjshov&&nevidpovily>0&&
+     !confirm('Без відповіді лишилось завдань: '+nevidpovily+'. Завершити все одно?')) {
+    startTaymerProdovzhyty(); return;
+  }
+  const r=rahuvaty();
+  const hv=Math.max(1,Math.round((Date.now()-stan.pochatok)/60000));
+  const vid=Math.round(r.nabrano/r.max*100);
+
+  $('#r-hto').textContent=stan.imya+' · '+stan.grupa;
+  $('#r-variant').textContent=V.nazva+(chasVyjshov?' · час вийшов':'');
+  $('#r-bal').textContent=r.nabrano;
+  $('#r-z').textContent='з '+r.max+' балів · '+vid+'%';
+  $('#r-band').textContent=smuha(vid);
+  $('#r-chas').textContent='Витрачено '+hv+' хв';
+  budRozbir(r);
+  pokaz('#s-rez');
+  nadislaty(r,hv,vid,chasVyjshov);
+}
+
+/* якщо передумали завершувати — таймер іде далі з того самого моменту */
+function startTaymerProdovzhyty(){
+  clearInterval(stan.taymer);
+  const tick=()=>{
+    const l=HVYLYN*60-Math.floor((Date.now()-stan.pochatok)/1000);
+    if(l<=0){clearInterval(stan.taymer);pidbyty(true);return;}
+    $('#timer').textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');
+    $('#timer').classList.toggle('low',l<300);
+  };
+  tick(); stan.taymer=setInterval(tick,1000);
+}
+
+function budRozbir(r){
+  $('#r-rozbir').innerHTML=P.map((p,i)=>{
+    const d=r.detal[i], ok=d.vzyato===d.max, v=stan.vidpovidi[i];
+    let vash='',pravylno='';
+    if(p.typ==='vybir'){
+      vash=(v===undefined)?'—':BUKVY[v]+') '+p.o[v];
+      pravylno=BUKVY[p.ok]+') '+p.o[p.ok];
+    }else if(p.typ==='vidpovidnist'){
+      const a=Array.isArray(v)?v:[null,null,null];
+      vash=p.ok.map((_,j)=>(j+1)+' → '+(a[j]==null?'—':BUKVY[a[j]])).join(',  ');
+      pravylno=p.ok.map((k,j)=>(j+1)+' → '+BUKVY[k]).join(',  ');
+    }else{
+      vash=(v===undefined||String(v).trim()==='')?'—':String(v);
+      pravylno=String(p.ok);
+    }
+    return '<div class="item '+(ok?'ok':'no')+'">'+
+      '<div class="hd"><span class="nm">Завдання '+(i+1)+'</span>'+
+      '<span class="pts">'+d.vzyato+' / '+d.max+'</span></div>'+
+      '<div class="qq">'+p.q+'</div>'+
+      '<div class="ans">Ваша відповідь: <b class="'+(ok?'right':'wrong')+'">'+vash+'</b></div>'+
+      (ok?'':'<div class="ans">Правильна: <b class="right">'+pravylno+'</b></div>')+
+      '</div>';
+  }).join('');
+  mat($('#r-rozbir'));
+}
+
+/* ───────── надсилання викладачу ───────── */
+async function nadislaty(r,hv,vid,chasVyjshov){
+  const pomylky=r.detal.filter(d=>d.vzyato<d.max).map(d=>d.i+1);
+  const telo={
+    imya:stan.imya, grupa:stan.grupa,
+    variant:V.id, variant_nazva:V.nazva,
+    nabrano:r.nabrano, maksymum:r.max, vidsotok:vid,
+    hvylyn:hv, chas_vyjshov:!!chasVyjshov,
+    pomylky:pomylky,
+    po_zavdannyah:r.detal.map(d=>d.vzyato),
+    url:location.href
+  };
+  $('#r-nadislano').textContent='Надсилаю результат викладачу…';
+  try{
+    const vidp=await fetch(API+'/imit',{method:'POST',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(telo)});
+    const j=await vidp.json().catch(()=>({}));
+    $('#r-nadislano').textContent=j.ok
+      ? 'Результат надіслано викладачу ✓'
+      : 'Результат не вдалося надіслати — покажіть цей екран викладачеві.';
+  }catch(e){
+    $('#r-nadislano').textContent='Немає звʼязку — результат не надіслано. Покажіть цей екран викладачеві.';
+  }
+}
+
+/* ───────── кнопки фінішу ───────── */
+$('#finish').addEventListener('click',()=>pidbyty(false));
+$('#again').addEventListener('click',()=>{
+  stan.i=0; stan.vidpovidi=new Array(P.length).fill(undefined);
+  pokaz('#s-test'); budNav(); budPytannya(); startTaymer();
+});
+$('#again-new').addEventListener('click',()=>{clearInterval(stan.taymer);pokaz('#s-start');});
+
+/* попередження про вихід посеред тесту */
+addEventListener('beforeunload',e=>{
+  if(!$('#s-test').hidden){e.preventDefault();e.returnValue='';}
+});
+
+budStart();
+</script>
+</body>
+</html>
