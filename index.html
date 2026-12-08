@@ -95,7 +95,7 @@ p{margin:0}
 /* золота риска замість надпису над заголовком */
 section.wrap>h2::before{content:"";display:block;width:58px;height:5px;
   border-radius:3px;margin-bottom:17px;
-  background:linear-gradient(90deg,var(--zoloto-sv),rgba(217,169,76,.18))}
+  background:linear-gradient(90deg,#C08F2F,var(--zoloto-sv) 45%,rgba(217,169,76,.14))}
 .dek{margin-top:14px;color:var(--tyn);max-width:58ch;font-size:16.5px}
 .dek b{color:var(--chornylo)}
 
@@ -132,6 +132,11 @@ section.wrap>h2::before{content:"";display:block;width:58px;height:5px;
   background:linear-gradient(135deg,#FFE3A8,#D9A94C 46%,#C08F2F);
   box-shadow:0 10px 26px rgba(181,132,43,.3);transition:box-shadow .2s,transform .2s}
 .btn:hover{box-shadow:0 16px 38px rgba(181,132,43,.45);transform:translateY(-1px)}
+/* Головна кнопка дихає золотим ореолом — видно, що вона тут головна. */
+.btn.syaye{animation:syayvo 2.6s ease-in-out infinite}
+@keyframes syayvo{
+  0%,100%{box-shadow:0 10px 26px rgba(181,132,43,.3),0 0 0 0 rgba(217,169,76,.5)}
+  55%{box-shadow:0 14px 32px rgba(181,132,43,.42),0 0 0 14px rgba(217,169,76,0)}}
 .btn .arr{transition:transform .2s}
 .btn:hover .arr{transform:translateX(3px)}
 /* блиск пробігає по кнопці раз на кілька секунд — єдиний рух на першому екрані */
@@ -249,9 +254,30 @@ section.wrap>h2::before{content:"";display:block;width:58px;height:5px;
 .zapys blockquote{margin:0;font-size:15.8px;line-height:1.6}
 .zapys.a{transform:rotate(-.5deg)}
 .zapys.b{transform:rotate(.6deg)}
+/* На телефоні шість відгуків — це довга гортанина. Лишаємо три, решту
+   відкриває кнопка. На компʼютері вони стоять у три колонки й поміщаються. */
+.shche{display:none;margin:18px auto 0;font-family:var(--body);font-weight:800;
+  font-size:15.5px;color:var(--vyno);background:var(--arkush);cursor:pointer;
+  border:1px solid rgba(217,169,76,.7);border-radius:999px;padding:12px 22px;
+  box-shadow:0 6px 18px rgba(94,42,32,.08)}
+.shche .zn{display:inline-block;margin-left:7px;transition:transform .25s}
+@media(max-width:759px){
+  .shche{display:block}
+  .vidh:not(.rozkryto) .zapys:nth-child(n+4){display:none}
+  .vidh.rozkryto ~ .shche .zn{transform:rotate(180deg)}
+}
 .dzherelo{margin-top:22px;display:flex;gap:10px;align-items:flex-start;
   font-size:14.5px;color:var(--tyn);padding:14px 17px;border-radius:13px;
   background:rgba(255,255,255,.7);border:1px dashed rgba(94,42,32,.2)}
+
+.smuha{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;
+  padding:clamp(24px,3.4vw,34px);border-radius:20px;
+  background:linear-gradient(128deg,rgba(94,42,32,.96),#3C1B15 62%);
+  box-shadow:0 24px 56px -22px rgba(60,27,21,.6)}
+@media(min-width:760px){.smuha{grid-template-columns:1fr auto;gap:34px}}
+.smuha h3{color:#FFF3DE;font-size:clamp(21px,2.4vw,28px)}
+.smuha p{margin-top:9px;color:rgba(255,243,222,.78);font-size:15.5px;max-width:46ch}
+.smuha .btn{white-space:nowrap}
 
 /* ---- ціна ----------------------------------------------------------- */
 .tsiny{margin-top:26px;display:grid;grid-template-columns:1fr;gap:18px}
@@ -292,7 +318,9 @@ section.wrap>h2::before{content:"";display:block;width:58px;height:5px;
 .kroky li{display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:start}
 .kroky li::before{counter-increment:k;content:counter(k);
   font-family:var(--disp);font-weight:800;font-size:14px;color:#2A1412;
-  width:27px;height:27px;border-radius:50%;background:var(--zoloto-sv);
+  width:27px;height:27px;border-radius:50%;
+  background:linear-gradient(140deg,#FFE3A8,#C08F2F);
+  box-shadow:0 4px 10px rgba(181,132,43,.35);
   display:grid;place-items:center}
 .kroky b{display:block}
 .kroky span{color:var(--tyn);font-size:14.5px}
@@ -375,7 +403,7 @@ footer{border-top:1px solid var(--liniya);margin-top:clamp(30px,4vw,56px)}
   .reveal{opacity:1;transform:none;transition:none}
   .foto .ramka,.zapys.a,.zapys.b{transform:none}
   .m::before{transform:rotate(-.6deg) scaleX(1);transition:none}
-  .btn::after,.zhyvo i{animation:none}
+  .btn::after,.zhyvo i,.btn.syaye{animation:none}
   .btn::after{display:none}
   html{scroll-behavior:auto}
 }
@@ -439,7 +467,7 @@ form[hidden]{display:none}
       <li><span>🎥</span>Двічі на тиждень по годині — наживо</li>
       <li><span>📝</span>Пам'ятки, тести та імітації НМТ — на платформі</li>
     </ul>
-    <a class="btn reveal" href="#form">🔥 Забронювати місце <span class="arr">→</span></a>
+    <a class="btn syaye reveal" href="#form">🔥 Забронювати місце <span class="arr">→</span></a>
     <span class="darunok reveal">🎁 Перше заняття — <b>безкоштовно</b></span>
     <div class="fakty reveal">
       <span>🗓 Графік <b>підберемо під вас</b></span>
@@ -496,10 +524,22 @@ form[hidden]{display:none}
 <!-- 4. Відгуки -->
 <section class="wrap" id="vidhuky">
   <h2 class="reveal">Що пишуть <span class="m">самі учні</span></h2>
-  <div class="vidh reveal"><figure class="zapys a"><blockquote>Мені дуже подобається займатися з Валентиною Іванівною. Вона зрозуміло пояснює.</blockquote></figure><figure class="zapys b"><blockquote>Круто, що викладач дає якісь лайфхаки, а не просто викладає базу</blockquote></figure><figure class="zapys "><blockquote>Дуже хороша вчителька 🤲 математику завжди було тяжко зрозуміти, але з Валентиною Іванівною вийшло зрозуміти 🥰😻</blockquote></figure><figure class="zapys b"><blockquote>Заняття цікаве Валентина Іванівна встигає приділити увагу кожному учню.</blockquote></figure><figure class="zapys "><blockquote>Класно вчити якщо щось не розумію на уроці перепитую пояснять ще раз, якщо щось забуду то можу подивитись запис.</blockquote></figure><figure class="zapys a"><blockquote>Отримала багато нових знань і позитивних вражень. Дякую за чудову організацію та можливість розвиватися!</blockquote></figure></div>
+  <div class="vidh reveal" id="vidh"><figure class="zapys a"><blockquote>Мені дуже подобається займатися з Валентиною Іванівною. Вона зрозуміло пояснює.</blockquote></figure><figure class="zapys b"><blockquote>Круто, що викладач дає якісь лайфхаки, а не просто викладає базу</blockquote></figure><figure class="zapys "><blockquote>Дуже хороша вчителька 🤲 математику завжди було тяжко зрозуміти, але з Валентиною Іванівною вийшло зрозуміти 🥰😻</blockquote></figure><figure class="zapys b"><blockquote>Заняття цікаве Валентина Іванівна встигає приділити увагу кожному учню.</blockquote></figure><figure class="zapys "><blockquote>Класно вчити якщо щось не розумію на уроці перепитую пояснять ще раз, якщо щось забуду то можу подивитись запис.</blockquote></figure><figure class="zapys a"><blockquote>Отримала багато нових знань і позитивних вражень. Дякую за чудову організацію та можливість розвиватися!</blockquote></figure></div>
+  <button class="shche" type="button" id="shche">Показати ще 3 відгуки<span class="zn">⌄</span></button>
   <p class="dzherelo reveal"><span>💬</span><span>Це відповіді з анонімної форми
     зворотного зв'язку, яку діти заповнюють після занять. Публікуємо як є —
     з емодзі та без правок. Імен і фото немає саме тому, що форма анонімна.</span></p>
+</section>
+
+<!-- Заклик посеред сторінки: людина щойно прочитала відгуки -->
+<section class="wrap">
+  <div class="smuha reveal">
+    <div>
+      <h3>У групі — до 10 учнів</h3>
+      <p>Графік узгоджуємо з групою перед стартом. Перше заняття надішлемо безкоштовно.</p>
+    </div>
+    <a class="btn syaye" href="#form">🔥 Забронювати місце <span class="arr">→</span></a>
+  </div>
 </section>
 
 <!-- 5. Ціна: два пакети -->
@@ -1112,6 +1152,23 @@ form.addEventListener('submit', async (ev) => {
     });
   }, { threshold: .6 });
   my.forEach(el => mo.observe(el));
+})();
+
+/* Решта відгуків — по кнопці. На компʼютері кнопки немає зовсім:
+   там три колонки й усі шість видно без гортання. */
+(() => {
+  const spysok = document.getElementById('vidh');
+  const knopka = document.getElementById('shche');
+  if (!spysok || !knopka) return;
+  const vsoho = spysok.children.length;
+  knopka.addEventListener('click', () => {
+    const rozkryto = spysok.classList.toggle('rozkryto');
+    knopka.innerHTML = rozkryto
+      ? 'Згорнути<span class="zn">⌄</span>'
+      : `Показати ще ${vsoho - 3} відгуки<span class="zn">⌄</span>`;
+    if (!rozkryto) spysok.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  knopka.innerHTML = `Показати ще ${vsoho - 3} відгуки<span class="zn">⌄</span>`;
 })();
 
 /* Окрема сторінка «Дякую». Чинний обробник форми лишається як був: він
