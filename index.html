@@ -370,6 +370,23 @@ footer{border-top:1px solid var(--liniya);margin-top:clamp(30px,4vw,56px)}
   .btn::after{display:none}
   html{scroll-behavior:auto}
 }
+
+.tajmer{display:flex;align-items:center;gap:12px;margin:15px 0 17px;padding:13px 16px;
+  border-radius:13px;background:linear-gradient(130deg,rgba(94,42,32,.95),#3C1B15);
+  color:#FFF3DE;box-shadow:0 10px 26px rgba(60,27,21,.3)}
+.tajmer .pid{font-size:13px;line-height:1.3;opacity:.9}
+.tajmer .pid b{color:#FFE3A8}
+.tajmer .cyfry{margin-left:auto;display:flex;gap:6px;flex:0 0 auto}
+.tajmer .kl{min-width:46px;padding:6px 4px;border-radius:9px;text-align:center;
+  background:rgba(255,255,255,.12)}
+.tajmer .kl[hidden]{display:none}
+.tajmer .kl b{display:block;font-family:var(--disp);font-weight:800;font-size:20px;
+  line-height:1.05;color:#FFE3A8;font-variant-numeric:tabular-nums}
+.tajmer .kl i{font-style:normal;font-size:10px;opacity:.75;letter-spacing:.04em}
+@media(max-width:420px){.tajmer{gap:9px;padding:12px 13px}
+  .tajmer .pid{font-size:12px}.tajmer .kl{min-width:41px}.tajmer .kl b{font-size:18px}}
+@media(max-height:700px){.tajmer{margin:12px 0 13px;padding:10px 13px}
+  .tajmer .kl{min-width:40px;padding:5px 3px}.tajmer .kl b{font-size:17px}}
 </style>
 </head>
 <body>
@@ -564,6 +581,15 @@ footer{border-top:1px solid var(--liniya);margin-top:clamp(30px,4vw,56px)}
       <span style="font-size:20px;line-height:1.2">🎁</span>
       <span class="t">Заповните форму зараз — <b>знижка 100 ₴</b> на перший місяць.
         Менеджер підтвердить її на дзвінку.</span>
+    </div>
+    <div class="tajmer" id="tajmer" hidden>
+      <span class="pid">Знижка діє<br><b>сьогодні до 23:59</b></span>
+      <span class="cyfry">
+        <span class="kl" data-kl="d" hidden><b data-t="d">0</b><i>днів</i></span>
+        <span class="kl"><b data-t="g">00</b><i>год</i></span>
+        <span class="kl"><b data-t="h">00</b><i>хв</i></span>
+        <span class="kl"><b data-t="s">00</b><i>сек</i></span>
+      </span>
     </div>
     <form id="lead-promo" data-lead data-promo="100" novalidate>
       <div><label for="p-name">Ваше ім'я</label>
@@ -927,6 +953,68 @@ form.addEventListener('submit', async (ev) => {
   addEventListener('scroll', onovyty, { passive: true });
   addEventListener('resize', onovyty);
   onovyty();
+})();
+</script>
+
+<script>
+/* Таймер знижки.
+   Рахує до однієї спільної для всіх дати, а не до «N годин від заходу»:
+   такий відлік у кожного свій і обнуляється при перезавантаженні, і це
+   видно. Режим 'den' рахує до 23:59 за київським часом — рівно до тієї
+   миті, що написана поруч словами, щоб людина бачила правило, а не
+   просто цифри, які кудись біжать. Коли доба змінилась, відлік береться
+   на новий день; при фіксованій даті знижка зникає зі сторінки назовсім. */
+(() => {
+  const el = document.getElementById('tajmer');
+  if (!el) return;
+  const rezhym = 'den';
+  const dar = document.querySelector('#promo .dar');
+  const pole = {};
+  el.querySelectorAll('[data-t]').forEach(b => pole[b.dataset.t] = b);
+  const kl = el.querySelector('[data-kl="d"]');
+  const dvi = (n) => String(n).padStart(2, '0');
+
+  /* Кінець київської доби. Рахуємо від київського стінного часу, тому
+     результат правильний і в людини з іншим часовим поясом у телефоні. */
+  const kinecKyivskoyiDoby = () => {
+    let g = 0, h = 0, s = 0;
+    try {
+      const ch = {};
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kyiv', hour12: false,
+        hour: '2-digit', minute: '2-digit', second: '2-digit' })
+        .formatToParts(new Date()).forEach(c => ch[c.type] = c.value);
+      g = +ch.hour % 24; h = +ch.minute; s = +ch.second;
+    } catch (e) {
+      const d = new Date(); g = d.getHours(); h = d.getMinutes(); s = d.getSeconds();
+    }
+    return Date.now() + ((23 - g) * 3600 + (59 - h) * 60 + (60 - s)) * 1000;
+  };
+
+  let kinec = rezhym === 'den' ? kinecKyivskoyiDoby() : new Date(rezhym).getTime();
+  if (!isFinite(kinec)) return;
+
+  const krok = () => {
+    let lyshylos = kinec - Date.now();
+    if (lyshylos <= 0) {
+      if (rezhym === 'den') { kinec = kinecKyivskoyiDoby(); lyshylos = kinec - Date.now(); }
+      else {
+        el.hidden = true;
+        if (dar) dar.hidden = true;
+        clearInterval(id);
+        return;
+      }
+    }
+    const s = Math.floor(lyshylos / 1000);
+    const dniv = Math.floor(s / 86400);
+    if (kl) kl.hidden = dniv === 0;
+    pole.d.textContent = dniv;
+    pole.g.textContent = dvi(Math.floor(s / 3600) % 24);
+    pole.h.textContent = dvi(Math.floor(s / 60) % 60);
+    pole.s.textContent = dvi(s % 60);
+    el.hidden = false;
+  };
+  krok();
+  const id = setInterval(krok, 1000);
 })();
 </script>
 
