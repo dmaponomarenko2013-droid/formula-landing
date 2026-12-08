@@ -933,7 +933,18 @@ form.addEventListener('submit', async (ev) => {
     if (e.key === 'Escape' && vikno.classList.contains('on')) zakryty();
   });
 
-  setTimeout(pokazaty, 5000);
+  setTimeout(() => {
+    let sprob = 0;
+    const cherha = setInterval(() => {
+      if (pamiat('fz_lead') || pamiat('fz_promo') || ++sprob > 100) {
+        clearInterval(cherha);
+        return;
+      }
+      if (bilyaFormy()) return;
+      pokazaty();
+      clearInterval(cherha);
+    }, 1200);
+  }, 5000);
 })();
 
 /* Липка кнопка: з'являється, коли перший екран прокручено, і зникає
