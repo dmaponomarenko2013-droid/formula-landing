@@ -221,15 +221,19 @@ section.wrap>h2::before{content:"";display:block;width:58px;height:5px;
   box-shadow:0 0 0 0 rgba(200,69,47,.65);animation:puls 2s infinite}
 @keyframes puls{70%{box-shadow:0 0 0 9px rgba(200,69,47,0)}
   100%{box-shadow:0 0 0 0 rgba(200,69,47,0)}}
-.resta{margin:8px 0 0;display:grid;grid-template-columns:1fr;gap:0;padding:0}
-.resta li:last-child{border-bottom:0}
-@media(min-width:760px){.resta li:last-child{grid-column:1/-1}}
-@media(min-width:760px){.resta{grid-template-columns:1fr 1fr;column-gap:42px}}
+.resta{margin:18px 0 0;display:grid;grid-template-columns:1fr;gap:14px;padding:0}
+@media(min-width:760px){.resta{grid-template-columns:1fr 1fr;gap:16px}
+  .resta li:last-child{grid-column:1/-1}}
 .resta li{list-style:none;display:grid;grid-template-columns:auto 1fr;
-  column-gap:14px;padding:18px 0 16px;border-bottom:1px solid var(--liniya)}
-.resta .znak{font-size:25px;line-height:1.1;grid-row:span 2}
+  column-gap:16px;align-items:start;padding:18px 20px;border-radius:16px;
+  background:linear-gradient(136deg,rgba(255,248,235,.97),rgba(255,255,255,.93));
+  border:1px solid rgba(217,169,76,.38);border-left:4px solid var(--zoloto-sv);
+  box-shadow:0 10px 26px rgba(94,42,32,.07)}
+.resta .znak{grid-row:span 2;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;font-size:23px;background:var(--arkush);
+  border:1px solid rgba(217,169,76,.42);box-shadow:0 4px 12px rgba(181,132,43,.22)}
 .resta h3{align-self:center}
-.resta p{grid-column:2;margin-top:6px;color:var(--tyn);font-size:15px}
+.resta p{grid-column:2;margin-top:7px;color:var(--tyn);font-size:15px}
 
 /* ---- відгуки: репліки учнів ----------------------------------------- */
 .vidh{margin-top:30px;display:grid;gap:26px 22px;
@@ -429,8 +433,6 @@ footer{border-top:1px solid var(--liniya);margin-top:clamp(30px,4vw,56px)}
 <!-- 3. Як влаштоване навчання. Головне — заняття наживо, решта підпирає -->
 <section class="wrap" id="how">
   <h2 class="reveal">Як влаштоване <span class="m">навчання</span></h2>
-  <p class="dek reveal">Двічі на тиждень — жива година з викладачкою. Між заняттями —
-    пам'ятки, тести та імітації НМТ на платформі.</p>
   <div class="holovne reveal">
     <span class="znak">🎥</span>
     <div>
