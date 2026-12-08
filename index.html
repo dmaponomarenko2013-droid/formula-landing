@@ -1008,7 +1008,13 @@ form.addEventListener('submit', async (ev) => {
 
   // ?vikno=1 — показати вікно примусово, для перегляду
   const naLadu = /[?&]vikno=1(&|$)/.test(location.search);
-  if (!naLadu && (pamiat('fz_lead') || pamiat('fz_promo'))) return;
+  /* Людина з реклами: вікно з акцією має побачити кожен, за кого заплачено,
+     навіть якщо він уже заходив і закривав його раніше. Мітка fz_source є
+     в кожному рекламному посиланні, тож нічого окремо вшивати не треба.
+     Тих, хто вже лишив заявку, не чіпаємо в жодному разі. */
+  const zReklamy = /[?&]fz_source=/.test(location.search);
+  const vzheBachyv = pamiat('fz_promo') && !zReklamy && !naLadu;
+  if (!naLadu && (pamiat('fz_lead') || vzheBachyv)) return;
 
   const bilyaFormy = () => [...document.querySelectorAll('form[data-lead]')]
     .some(f => {
@@ -1039,7 +1045,7 @@ form.addEventListener('submit', async (ev) => {
   setTimeout(() => {
     let sprob = 0;
     const cherha = setInterval(() => {
-      if (!naLadu && (pamiat('fz_lead') || pamiat('fz_promo')) || ++sprob > 100) {
+      if (!naLadu && (pamiat('fz_lead') || (pamiat('fz_promo') && !zReklamy)) || ++sprob > 100) {
         clearInterval(cherha);
         return;
       }
