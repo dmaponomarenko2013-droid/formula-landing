@@ -50,7 +50,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 :root{
   --papir:#FBF6EE; --arkush:#FFFFFF;
   --chornylo:#241310; --vyno:#5E2A20; --vyno-t:#3C1B15;
-  --zoloto:#B5842B; --zoloto-sv:#D9A94C; --marker:rgba(217,169,76,.55);
+  --zoloto:#B5842B; --zoloto-sv:#D9A94C; --marker:rgba(217,169,76,.62);
   --tyn:#6E5B52; --liniya:rgba(94,42,32,.14);
   --disp:'Unbounded',Impact,sans-serif;
   --body:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
@@ -67,7 +67,7 @@ a{color:inherit}
 /* ---- аркуш у клітинку ---------------------------------------------- */
 .bg{position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(120% 80% at 14% 0%,rgba(217,169,76,.17),transparent 58%),
+    radial-gradient(120% 80% at 14% 0%,rgba(217,169,76,.2),transparent 58%),
     radial-gradient(100% 70% at 92% 10%,rgba(94,42,32,.06),transparent 56%),
     linear-gradient(180deg,#FFFCF7,var(--papir) 55%)}
 .bg::after{content:"";position:absolute;inset:0;
@@ -78,31 +78,36 @@ a{color:inherit}
   mask-image:linear-gradient(180deg,#000,#000 55%,transparent)}
 .formulas{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .formulas span{position:absolute;font-family:var(--disp);font-weight:600;
-  color:var(--vyno);opacity:.05;white-space:nowrap;transform:rotate(var(--r,0deg))}
+  color:var(--vyno);opacity:.05;white-space:nowrap;
+  transform:translateY(var(--p,0px)) rotate(var(--r,0deg))}
 
 /* ---- каркас --------------------------------------------------------- */
 .wrap{max-width:1120px;margin-inline:auto;
   padding-inline:max(20px,env(safe-area-inset-left,0px))}
-section.wrap{padding-block:clamp(44px,6vw,80px)}
+section.wrap{padding-block:clamp(32px,3.8vw,54px)}
 h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;
   line-height:1.07;margin:0;text-wrap:balance}
-h1{font-size:clamp(30px,4.6vw,48px)}
-h2{font-size:clamp(25px,3.5vw,40px)}
-h3{font-size:clamp(17px,1.5vw,20px);line-height:1.25}
+h1{font-size:clamp(33px,5vw,52px)}
+h2{font-size:clamp(29px,4vw,44px)}
+h3{font-size:clamp(18px,1.6vw,21px);line-height:1.25}
 p{margin:0}
 
-/* маркер — єдиний виділяльний прийом на сторінці */
-.m{position:relative;white-space:nowrap;
-  -webkit-box-decoration-break:clone;box-decoration-break:clone}
-.m::before{content:"";position:absolute;left:-.09em;right:-.09em;top:.58em;
-  height:.42em;z-index:-1;border-radius:3px;transform:rotate(-.6deg);
-  background:linear-gradient(101deg,rgba(217,169,76,0),var(--marker) 5%,
-    rgba(217,169,76,.68) 95%,rgba(217,169,76,0))}
-.nadpys{display:inline-block;font-weight:800;font-size:15px;color:var(--vyno);
-  position:relative;padding:0 2px 1px;transform:rotate(-.8deg);margin-bottom:14px}
-.nadpys::before{content:"";position:absolute;left:-5px;right:-5px;bottom:-1px;
-  height:.52em;background:rgba(217,169,76,.42);border-radius:2px;z-index:-1;
-  transform:rotate(.7deg)}
+/* золота риска замість надпису над заголовком */
+section.wrap>h2::before{content:"";display:block;width:58px;height:5px;
+  border-radius:3px;margin-bottom:17px;
+  background:linear-gradient(90deg,var(--zoloto-sv),rgba(217,169,76,.18))}
+.dek{margin-top:14px;color:var(--tyn);max-width:58ch;font-size:16.5px}
+.dek b{color:var(--chornylo)}
+
+/* Маркер — єдиний виділяльний прийом; домальовується, коли рядок входить.
+   Малюємо фоном, а не окремим шаром: так виділення правильно переноситься
+   на новий рядок і ніколи не вилазить за край телефона. */
+.m{-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background-image:linear-gradient(101deg,rgba(217,169,76,0),var(--marker) 5%,
+    rgba(217,169,76,.8) 95%,rgba(217,169,76,0));
+  background-repeat:no-repeat;background-size:0% .44em;background-position:0 .58em;
+  transition:background-size .6s cubic-bezier(.2,.75,.2,1)}
+.m.mal{background-size:100% .44em}
 
 /* ---- шапка ---------------------------------------------------------- */
 .topbar{position:sticky;top:0;z-index:60;background:rgba(251,246,238,.9);
@@ -120,104 +125,156 @@ p{margin:0}
 @media(max-width:620px){.tel span,.ig span{display:none}}
 
 /* ---- кнопка --------------------------------------------------------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;
+  justify-content:center;gap:9px;
   font-family:var(--body);font-weight:800;font-size:17px;text-decoration:none;
   color:#2A1412;border:0;border-radius:13px;padding:16px 26px;cursor:pointer;
   background:linear-gradient(135deg,#FFE3A8,#D9A94C 46%,#C08F2F);
   box-shadow:0 10px 26px rgba(181,132,43,.3);transition:box-shadow .2s,transform .2s}
-.btn:hover{box-shadow:0 16px 38px rgba(181,132,43,.42);transform:translateY(-1px)}
+.btn:hover{box-shadow:0 16px 38px rgba(181,132,43,.45);transform:translateY(-1px)}
 .btn .arr{transition:transform .2s}
 .btn:hover .arr{transform:translateX(3px)}
+/* блиск пробігає по кнопці раз на кілька секунд — єдиний рух на першому екрані */
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:38%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.62),transparent);
+  transform:skewX(-18deg);animation:blysk 4.6s 1.4s infinite}
+@keyframes blysk{0%{left:-45%}22%{left:125%}100%{left:125%}}
 
 /* ---- фото, приклеєне до аркуша -------------------------------------- */
 .foto{position:relative;width:100%}
-.foto .ramka{border-radius:14px;overflow:hidden;border:1px solid rgba(217,169,76,.4);
-  box-shadow:0 16px 40px rgba(94,42,32,.14);transform:rotate(-1.6deg)}
-.foto img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
 .foto::before,.foto::after{content:"";position:absolute;z-index:3;
   width:88px;height:22px;border-radius:2px;background:rgba(217,169,76,.62);
   box-shadow:0 1px 4px rgba(94,42,32,.2)}
 .foto::before{top:-9px;left:-16px;transform:rotate(-26deg)}
 .foto::after{bottom:-7px;right:-18px;transform:rotate(-24deg)}
+.foto .ramka{position:relative;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(217,169,76,.4);
+  box-shadow:0 16px 40px rgba(94,42,32,.14);transform:rotate(-1.6deg)}
+.foto img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+/* тепле світло позаду портрета */
+.foto .svit{position:absolute;inset:-14% -10%;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 55% at 50% 42%,rgba(217,169,76,.5),transparent 70%);
+  filter:blur(34px)}
 
 /* ---- перший екран --------------------------------------------------- */
 .hero{display:grid;grid-template-columns:1fr;gap:30px;align-items:center;
-  padding-block:clamp(26px,4vw,52px) clamp(34px,5vw,64px)}
+  padding-block:clamp(24px,3.6vw,48px) clamp(32px,4.6vw,60px)}
 @media(min-width:900px){.hero{grid-template-columns:1fr 348px;gap:50px}}
+.komu{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15.5px;
+  white-space:nowrap;max-width:100%;
+  color:var(--vyno);background:var(--arkush);border:1px solid rgba(217,169,76,.55);
+  border-radius:999px;padding:7px 15px;margin-bottom:17px;
+  box-shadow:0 4px 14px rgba(181,132,43,.16)}
+@media(max-width:620px){.komu{font-size:13.5px;padding:6px 13px}}
 .lede{margin-top:16px;max-width:46ch;color:var(--tyn);font-size:17px}
 .lede b{color:var(--chornylo)}
 .punkty{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:9px;max-width:460px}
-.punkty li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;
-  padding:11px 14px;background:var(--arkush);border:1px solid var(--liniya);
-  border-radius:11px}
+.punkty li{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;
+  padding:11px 15px;background:var(--arkush);border:1px solid var(--liniya);
+  border-left:3px solid rgba(217,169,76,.75);border-radius:11px}
 .hero .btn{margin-top:24px}
 .fakty{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;
   font-size:14.5px;color:var(--tyn)}
 .fakty b{color:var(--vyno)}
 
-/* ---- викладачка: регалії тут, окремої смуги з цифрами більше немає --- */
+/* ---- викладачка: картка з досягненнями ------------------------------ */
 .vykl{display:grid;grid-template-columns:1fr;gap:30px;align-items:start}
 @media(min-width:900px){.vykl{grid-template-columns:330px 1fr;gap:48px}}
-.cyfry{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
-  gap:18px 22px;margin-top:26px}
-.stat{padding-left:15px;border-left:3px solid rgba(217,169,76,.65)}
-.stat .n{font-family:var(--disp);font-weight:800;color:var(--vyno);
-  font-size:clamp(28px,3.6vw,40px);line-height:1}
-.stat .t{font-size:13.5px;color:var(--tyn);margin-top:5px;line-height:1.35}
-.vykl-p{margin-top:22px;color:var(--tyn);max-width:62ch;font-size:16.5px}
+/* на телефоні портрет один — той, що на першому екрані */
+@media(max-width:899px){.vykl>.foto{display:none}}
+.kartka{margin-top:22px;background:var(--arkush);border-radius:17px;overflow:hidden;
+  border:1px solid rgba(217,169,76,.45);box-shadow:0 14px 36px rgba(94,42,32,.09)}
+.stupin{display:flex;gap:14px;align-items:center;padding:16px 20px;
+  background:linear-gradient(118deg,rgba(217,169,76,.34),rgba(217,169,76,.08));
+  border-bottom:1px solid rgba(217,169,76,.4)}
+.pechat{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;
+  place-items:center;font-size:22px;
+  background:linear-gradient(135deg,#FFE7B5,#C08F2F);
+  box-shadow:0 4px 12px rgba(181,132,43,.42)}
+.stupin b{display:block;font-size:16.5px;line-height:1.3}
+.stupin i{display:block;font-style:normal;font-size:13px;color:var(--tyn);margin-top:2px}
+.zapysy{list-style:none;margin:0;padding:3px 20px 7px}
+.zapysy li{display:grid;grid-template-columns:78px 1fr;gap:15px;align-items:baseline;
+  padding:14px 0;border-bottom:1px solid var(--liniya)}
+.zapysy li:last-child{border-bottom:0}
+.zapysy .n{font-family:var(--disp);font-weight:800;color:var(--vyno);
+  font-size:clamp(30px,3.4vw,38px);line-height:1;text-align:right}
+.zapysy .t{font-size:14.5px;color:var(--tyn);line-height:1.4}
+.vykl-p{margin-top:20px;color:var(--tyn);max-width:60ch;font-size:16.5px}
 
-/* ---- як влаштоване навчання: одне головне, решта — підпора ---------- */
-.holovne{margin-top:26px;display:grid;grid-template-columns:1fr;gap:22px;
-  align-items:center;padding:clamp(22px,3vw,30px);border-radius:18px;
-  background:linear-gradient(130deg,rgba(217,169,76,.26),rgba(255,247,235,.9));
-  border:1px solid rgba(217,169,76,.45)}
+/* ---- як влаштоване навчання ----------------------------------------- */
+.holovne{position:relative;margin-top:24px;display:grid;grid-template-columns:1fr;
+  gap:20px;align-items:center;padding:clamp(22px,3vw,30px);border-radius:18px;
+  background:linear-gradient(130deg,rgba(217,169,76,.3),rgba(255,247,235,.92));
+  border:1px solid rgba(217,169,76,.5);
+  box-shadow:0 18px 44px rgba(181,132,43,.16)}
 @media(min-width:760px){.holovne{grid-template-columns:auto 1fr}}
 .holovne .znak{font-size:46px;line-height:1}
 .holovne h3{font-size:clamp(20px,2.3vw,27px)}
 .holovne p{margin-top:9px;color:var(--vyno-t);max-width:56ch}
-.resta{margin-top:10px;display:grid;grid-template-columns:1fr;gap:0}
+.zhyvo{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;
+  letter-spacing:.02em;color:var(--vyno);background:rgba(255,255,255,.78);
+  border:1px solid rgba(217,169,76,.55);border-radius:999px;padding:5px 12px;
+  margin-bottom:10px}
+.zhyvo i{width:8px;height:8px;border-radius:50%;background:#C8452F;
+  box-shadow:0 0 0 0 rgba(200,69,47,.65);animation:puls 2s infinite}
+@keyframes puls{70%{box-shadow:0 0 0 9px rgba(200,69,47,0)}
+  100%{box-shadow:0 0 0 0 rgba(200,69,47,0)}}
+.resta{margin:8px 0 0;display:grid;grid-template-columns:1fr;gap:0;padding:0}
+.resta li:last-child{border-bottom:0}
+@media(min-width:760px){.resta li:last-child{grid-column:1/-1}}
 @media(min-width:760px){.resta{grid-template-columns:1fr 1fr;column-gap:42px}}
 .resta li{list-style:none;display:grid;grid-template-columns:auto 1fr;
-  column-gap:14px;padding:19px 0 17px;border-bottom:1px solid var(--liniya)}
+  column-gap:14px;padding:18px 0 16px;border-bottom:1px solid var(--liniya)}
 .resta .znak{font-size:25px;line-height:1.1;grid-row:span 2}
 .resta h3{align-self:center}
 .resta p{grid-column:2;margin-top:6px;color:var(--tyn);font-size:15px}
 
-/* ---- відгуки: записки на берегах ------------------------------------ */
-.pidzah{margin-top:12px;color:var(--tyn);max-width:56ch;font-size:15.5px}
-.zapysky{margin-top:28px;columns:3;column-gap:20px}
-@media(max-width:980px){.zapysky{columns:2}}
-@media(max-width:620px){.zapysky{columns:1}}
-.zapys{break-inside:avoid;margin:0 0 20px;padding:19px 20px 18px;
-  background:var(--arkush);border:1px solid var(--liniya);
-  border-left:3px solid var(--zoloto-sv);border-radius:3px;
-  box-shadow:0 2px 0 rgba(94,42,32,.05)}
-.zapys blockquote{margin:0;font-size:16px;line-height:1.62}
-.zapys.a{transform:rotate(-.6deg);background:#FFFCF6}
-.zapys.b{transform:rotate(.7deg);background:#FFFAF0}
+/* ---- відгуки: репліки учнів ----------------------------------------- */
+.vidh{margin-top:30px;display:grid;gap:26px 22px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.zapys{position:relative;margin:0;display:grid;grid-template-columns:auto 1fr;
+  gap:13px;align-items:start;background:var(--arkush);border:1px solid var(--liniya);
+  border-radius:17px;padding:17px 19px 18px;
+  box-shadow:0 8px 22px rgba(94,42,32,.07)}
+.zapys::after{content:"";position:absolute;left:29px;bottom:-8px;width:15px;height:15px;
+  background:var(--arkush);border-right:1px solid var(--liniya);
+  border-bottom:1px solid var(--liniya);transform:rotate(45deg)}
+.zapys blockquote{margin:0;font-size:15.8px;line-height:1.6}
+.ava{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:grid;
+  place-items:center;font-family:var(--disp);font-weight:800;font-size:15px;
+  color:#2A1412;background:linear-gradient(135deg,#FFE7B5,#D9A94C);
+  box-shadow:0 4px 11px rgba(181,132,43,.32)}
+.zapys.b .ava{background:linear-gradient(135deg,#F3D7C6,#C98A6E);color:#3C1B15}
+.zapys.a{transform:rotate(-.5deg)}
+.zapys.b{transform:rotate(.6deg)}
+.dzherelo{margin-top:22px;display:flex;gap:10px;align-items:flex-start;
+  font-size:14.5px;color:var(--tyn);padding:14px 17px;border-radius:13px;
+  background:rgba(255,255,255,.7);border:1px dashed rgba(94,42,32,.2)}
 
 /* ---- ціна ----------------------------------------------------------- */
-.cina{margin-top:26px;display:grid;grid-template-columns:1fr;gap:26px;
-  align-items:center}
-@media(min-width:860px){.cina{grid-template-columns:auto 1fr;gap:52px}}
+.tsiny{margin-top:26px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.tsiny{grid-template-columns:1fr 1fr;gap:22px}}
+.pak{position:relative;padding:24px 24px 22px;border-radius:17px;
+  background:var(--arkush);border:1px solid var(--liniya)}
+.pak.vyhid{border:1px solid rgba(217,169,76,.72);
+  background:linear-gradient(150deg,rgba(255,247,232,.96),var(--arkush) 62%);
+  box-shadow:0 18px 44px rgba(181,132,43,.2)}
+.pak .koly{font-size:14px;color:var(--tyn)}
+@media(min-width:760px){.pak .koly{min-height:2.8em}}
 .velyka{font-family:var(--disp);font-weight:800;color:var(--vyno);
-  font-size:clamp(54px,8vw,86px);line-height:.92}
-.velyka span{font-family:var(--body);font-size:20px;font-weight:700;
-  color:var(--tyn);margin-left:6px}
-.velyka-p{margin-top:8px;color:var(--tyn);font-size:15px}
-.dovshe{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:560px){.dovshe{grid-template-columns:1fr 1fr}}
-.paket{padding:17px 19px;border:1px solid var(--liniya);border-radius:13px;
-  background:var(--arkush)}
-.paket .koly{font-size:13.5px;color:var(--tyn)}
-.paket .skilky{font-family:var(--disp);font-weight:800;font-size:26px;
-  color:var(--chornylo);margin-top:6px}
-.paket .skilky small{font-family:var(--body);font-size:14px;font-weight:700;
-  color:var(--tyn)}
-.paket .vyhoda{margin-top:6px;font-size:13.5px;color:var(--zoloto);font-weight:700}
-.garantiya{margin-top:24px;display:flex;gap:11px;align-items:flex-start;
-  padding:16px 18px;border-radius:13px;font-size:15.5px;
-  background:rgba(217,169,76,.14);border:1px solid rgba(217,169,76,.4)}
+  font-size:clamp(42px,6vw,60px);line-height:1;margin-top:8px}
+.velyka span{font-family:var(--body);font-size:18px;font-weight:700;
+  color:var(--tyn);margin-left:5px}
+.pak .za{margin-top:11px;font-size:15px;color:var(--tyn);line-height:1.5}
+.pak .za b{color:var(--vyno)}
+.lenta{position:absolute;top:-11px;right:18px;font-size:12px;font-weight:800;
+  color:#2A1412;background:linear-gradient(135deg,#FFE3A8,#D9A94C);
+  border-radius:999px;padding:5px 13px;box-shadow:0 5px 14px rgba(181,132,43,.4)}
+.vhodyt{margin-top:20px;display:flex;gap:11px;align-items:flex-start;
+  padding:17px 19px;border-radius:14px;font-size:15.5px;line-height:1.55;
+  background:rgba(217,169,76,.14);border:1px solid rgba(217,169,76,.42)}
+.vhodyt b{color:var(--vyno)}
 
 /* ---- заявка --------------------------------------------------------- */
 #form{scroll-margin-top:72px}
@@ -245,12 +302,10 @@ input::placeholder{color:rgba(110,91,82,.5)}
 form .btn{width:100%;margin-top:4px}
 .fine{font-size:12.5px;color:var(--tyn);line-height:1.5;margin-top:2px}
 .ok{display:none;padding:22px 0}
-/* коли показали подяку — форму ховаємо, щоб не висіла заповненою */
-.zayavka>div:has(>.ok[style*="block"])>form{display:none}
 .ok h3{color:var(--vyno)}
 .ok p{margin-top:9px;color:var(--tyn)}
 
-/* ---- спливаюче вікно й липка кнопка (розмітка стара) ---------------- */
+/* ---- спливне вікно й липка кнопка (розмітка стара) ------------------- */
 .promo{position:fixed;inset:0;z-index:90;display:grid;place-items:center;
   padding:18px;opacity:0;pointer-events:none;transition:opacity .25s}
 .promo.on{opacity:1;pointer-events:auto}
@@ -299,7 +354,10 @@ footer{border-top:1px solid var(--liniya);margin-top:clamp(30px,4vw,56px)}
 .reveal.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
-  .foto .ramka,.zapys.a,.zapys.b,.nadpys{transform:none}
+  .foto .ramka,.zapys.a,.zapys.b{transform:none}
+  .m::before{transform:rotate(-.6deg) scaleX(1);transition:none}
+  .btn::after,.zhyvo i{animation:none}
+  .btn::after{display:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -307,10 +365,10 @@ footer{border-top:1px solid var(--liniya);margin-top:clamp(30px,4vw,56px)}
 <body>
 <div class="bg"></div>
 <div class="formulas" aria-hidden="true">
-  <span style="top:12%;left:3%;font-size:52px;--r:-9deg">x² + y² = r²</span>
-  <span style="top:38%;right:4%;font-size:44px;--r:7deg">√(a² + b²)</span>
-  <span style="top:64%;left:5%;font-size:40px;--r:5deg">sin α</span>
-  <span style="top:82%;right:7%;font-size:46px;--r:-6deg">∫ f(x) dx</span>
+  <span data-s="-0.05" style="top:12%;left:3%;font-size:52px;--r:-9deg">x² + y² = r²</span>
+  <span data-s="0.04" style="top:38%;right:4%;font-size:44px;--r:7deg">√(a² + b²)</span>
+  <span data-s="-0.03" style="top:64%;left:5%;font-size:40px;--r:5deg">sin α</span>
+  <span data-s="0.06" style="top:82%;right:7%;font-size:46px;--r:-6deg">∫ f(x) dx</span>
 </div>
 
 <header class="topbar">
@@ -329,7 +387,7 @@ footer{border-top:1px solid var(--liniya);margin-top:clamp(30px,4vw,56px)}
 <!-- 1. Перший екран: для кого, хто веде, одна дія -->
 <section class="wrap hero">
   <div>
-    <span class="nadpys reveal">📐 Підготовка до НМТ з математики · 10–11 клас</span>
+    <span class="komu reveal">📐 Підготовка до НМТ, 10–11 клас</span>
     <h1 class="reveal">НМТ з математики<br>у <span class="m">міні-групі</span><br><span class="m">до 10 учнів</span></h1>
     <p class="lede reveal">Веде <b>Валентина Іванівна Слінчук</b> — кандидат педагогічних наук,
       36 років у математиці.</p>
@@ -344,38 +402,49 @@ footer{border-top:1px solid var(--liniya);margin-top:clamp(30px,4vw,56px)}
       <span>🪑 Місць у групі: <b>до 10</b></span>
     </div>
   </div>
-  <div class="foto reveal"><div class="ramka">
+  <div class="foto reveal"><span class="svit" aria-hidden="true"></span><div class="ramka">
     <img src="img/hero.jpg" width="600" height="750" fetchpriority="high"
       alt="Валентина Іванівна Слінчук, викладачка математики"></div></div>
 </section>
 
-<!-- 2. Хто веде. Регалії тут, окремої смуги з цифрами більше немає -->
+<!-- 2. Хто веде. Ступінь і досягнення — карткою, без скорочень -->
 <section class="wrap vykl" id="teacher">
-  <div class="foto reveal"><div class="ramka">
+  <div class="foto reveal"><span class="svit" aria-hidden="true"></span><div class="ramka">
     <img src="img/teach-2.jpg" width="720" height="900" loading="lazy"
       alt="Валентина Іванівна Слінчук"></div></div>
   <div>
-    <span class="nadpys reveal">👩‍🏫 Хто веде</span>
-    <h2 class="reveal">Валентина Іванівна Слінчук</h2>
-    <div class="cyfry reveal">
-      <div class="stat"><div class="n">к.п.н.</div><div class="t">кандидат педагогічних наук</div></div>
-      <div class="stat"><div class="n" data-to="36">0</div><div class="t">роки викладає математику</div></div>
-      <div class="stat"><div class="n" data-to="11">0</div><div class="t">призерів МАН всеукраїнського рівня</div></div>
-      <div class="stat"><div class="n" data-to="3">0</div><div class="t">стипендіати Президента України</div></div>
+    <h2 class="reveal">Валентина Іванівна <span class="m">Слінчук</span></h2>
+    <p class="dek reveal">Школа, університет, підготовка до НМТ.
+      Тисячі учнів за кар'єру.</p>
+    <div class="kartka reveal">
+      <div class="stupin">
+        <span class="pechat" aria-hidden="true">🎓</span>
+        <div><b>Кандидат педагогічних наук</b><i>науковий ступінь</i></div>
+      </div>
+      <ul class="zapysy">
+        <li class="stat"><span class="n" data-to="36">0</span>
+          <span class="t">років викладає математику</span></li>
+        <li class="stat"><span class="n" data-to="11">0</span>
+          <span class="t">призерів МАН всеукраїнського рівня серед її учнів</span></li>
+        <li class="stat"><span class="n" data-to="3">0</span>
+          <span class="t">стипендіати Президента України серед її учнів</span></li>
+      </ul>
     </div>
-    <p class="vykl-p reveal">Тисячі учнів за кар'єру. У міні-групі до десяти дітей —
-      встигає запитати кожного і бачить, у кого що не йде.</p>
+    <p class="vykl-p reveal">У міні-групі до десяти дітей встигає запитати кожного
+      і бачить, у кого що не йде.</p>
   </div>
 </section>
 
 <!-- 3. Як влаштоване навчання. Головне — заняття наживо, решта підпирає -->
 <section class="wrap" id="how">
-  <span class="nadpys reveal">📦 Як влаштоване навчання</span>
-  <h2 class="reveal">Що відбувається щотижня</h2>
+  <h2 class="reveal">Як влаштоване <span class="m">навчання</span></h2>
+  <p class="dek reveal">Двічі на тиждень — жива година з викладачкою. Між заняттями —
+    пам'ятки, тести та імітації НМТ на платформі.</p>
   <div class="holovne reveal">
     <span class="znak">🎥</span>
     <div>
-      <h3>Заняття наживо, двічі на тиждень</h3>
+      <span class="zhyvo"><i></i>наживо</span>
+      <h3>Заняття двічі на тиждень</h3>
       <p>Година розбору з питаннями й відповідями — не запис, а жива група,
         де можна перепитати. Графік узгоджуємо з групою перед стартом.</p>
     </div>
@@ -385,51 +454,44 @@ footer{border-top:1px solid var(--liniya);margin-top:clamp(30px,4vw,56px)}
 
 <!-- 4. Відгуки -->
 <section class="wrap" id="vidhuky">
-  <span class="nadpys reveal">💬 Відгуки</span>
-  <h2 class="reveal">Що пишуть самі учні</h2>
-  <p class="pidzah reveal">Відповіді з анонімної форми зворотного зв'язку, яку діти заповнюють
-    після занять. Публікуємо як є.</p>
-  <div class="zapysky reveal"><figure class="zapys a"><blockquote>Мені дуже подобається займатися з Валентиною Іванівною. Вона зрозуміло пояснює.</blockquote></figure><figure class="zapys "><blockquote>Круто, що викладач дає якісь лайфхаки, а не просто викладає базу</blockquote></figure><figure class="zapys b"><blockquote>Дуже хороша вчителька 🤲 математику завжди було тяжко зрозуміти, але з Валентиною Іванівною вийшло зрозуміти 🥰😻</blockquote></figure><figure class="zapys "><blockquote>Заняття цікаве Валентина Іванівна встигає приділити увагу кожному учню.</blockquote></figure><figure class="zapys a"><blockquote>Класно вчити якщо щось не розумію на уроці перепитую пояснять ще раз, якщо щось забуду то можу подивитись запис.</blockquote></figure><figure class="zapys "><blockquote>Отримала багато нових знань і позитивних вражень. Дякую за чудову організацію та можливість розвиватися!</blockquote></figure></div>
+  <h2 class="reveal">Що пишуть <span class="m">самі учні</span></h2>
+  <div class="vidh reveal"><figure class="zapys a"><span class="ava" aria-hidden="true">√</span><blockquote>Мені дуже подобається займатися з Валентиною Іванівною. Вона зрозуміло пояснює.</blockquote></figure><figure class="zapys b"><span class="ava" aria-hidden="true">π</span><blockquote>Круто, що викладач дає якісь лайфхаки, а не просто викладає базу</blockquote></figure><figure class="zapys "><span class="ava" aria-hidden="true">x²</span><blockquote>Дуже хороша вчителька 🤲 математику завжди було тяжко зрозуміти, але з Валентиною Іванівною вийшло зрозуміти 🥰😻</blockquote></figure><figure class="zapys b"><span class="ava" aria-hidden="true">Σ</span><blockquote>Заняття цікаве Валентина Іванівна встигає приділити увагу кожному учню.</blockquote></figure><figure class="zapys "><span class="ava" aria-hidden="true">%</span><blockquote>Класно вчити якщо щось не розумію на уроці перепитую пояснять ще раз, якщо щось забуду то можу подивитись запис.</blockquote></figure><figure class="zapys a"><span class="ava" aria-hidden="true">∠</span><blockquote>Отримала багато нових знань і позитивних вражень. Дякую за чудову організацію та можливість розвиватися!</blockquote></figure></div>
+  <p class="dzherelo reveal"><span>💬</span><span>Це відповіді з анонімної форми
+    зворотного зв'язку, яку діти заповнюють після занять. Публікуємо як є —
+    з емодзі та без правок. Імен і фото немає саме тому, що форма анонімна.</span></p>
 </section>
 
-<!-- 5. Ціна: одне число велике, довші пакети — дрібнішим -->
+<!-- 5. Ціна: два пакети -->
 <section class="wrap" id="prices">
-  <span class="nadpys reveal">💳 Скільки це коштує</span>
-  <h2 class="reveal">Чим довше — тим дешевший місяць</h2>
-  <div class="cina reveal">
-    <div>
+  <h2 class="reveal">Ціна <span class="m">навчання</span></h2>
+  <p class="dek reveal">Оплата щомісяця, наперед. Зупинитись можна будь-коли.</p>
+  <div class="tsiny reveal">
+    <div class="pak">
+      <div class="koly">Помісячно</div>
       <div class="velyka">1 600 ₴<span>/міс</span></div>
-      <p class="velyka-p">Помісячно, без зобов'язань.<br>Можна зупинитись будь-коли.</p>
+      <p class="za">Це <b>≈ 200 ₴ за заняття</b> при двох заняттях на тиждень.</p>
     </div>
-    <div class="dovshe">
-      <div class="paket">
-        <div class="koly">Грудень — березень, листопад у подарунок</div>
-        <div class="skilky">1 500 ₴ <small>/міс</small></div>
-        <div class="vyhoda">разом 6 000 ₴ · вигода 2 000 ₴</div>
-      </div>
-      <div class="paket">
-        <div class="koly">Грудень — травень, листопад у подарунок</div>
-        <div class="skilky">1 300 ₴ <small>/міс</small></div>
-        <div class="vyhoda">разом 7 800 ₴ · вигода 3 400 ₴</div>
-      </div>
+    <div class="pak vyhid">
+      <span class="lenta">вигідніше</span>
+      <div class="koly">Увесь курс до НМТ: грудень — травень</div>
+      <div class="velyka">1 300 ₴<span>/міс</span></div>
+      <p class="za">На <b>300 ₴ дешевше щомісяця</b>. Листопад у подарунок.</p>
     </div>
   </div>
-  <div class="garantiya reveal"><span>🛟</span>
-    <div>Не сподобається після <b>першого заняття</b> — повернемо гроші. Без з'ясувань.
-      Вигода порахована від помісячної оплати за той самий період.</div></div>
+  <p class="vhodyt reveal"><span>✅</span><span><b>У ціні вже все:</b> заняття наживо,
+    пам'ятки до кожної теми, тести на платформі, імітації НМТ і записи занять.
+    Окремо доплачувати нічого не треба.</span></p>
 </section>
 
 <!-- 6. Одна заявка: що буде далі + форма -->
 <section class="wrap" id="form">
-  <span class="nadpys reveal">🔥 Запис у групу</span>
-  <h2 class="reveal">Забронювати місце</h2>
+  <h2 class="reveal">Забронювати <span class="m">місце</span></h2>
   <div class="zayavka reveal">
     <div>
       <p>Залиште номер — далі все просто:</p>
       <ul class="kroky">
         <li><div><b>Зателефонуємо</b><span>Подивимось рівень дитини й підберемо графік. Безкоштовно.</span></div></li>
         <li><div><b>Надішлемо запис реального уроку</b><span>Побачите, як Валентина Іванівна веде групу, ще до того як щось вирішувати.</span></div></li>
-        <li><div><b>Перше заняття — без ризику</b><span>Не підійде — повернемо гроші.</span></div></li>
       </ul>
     </div>
     <div>
@@ -862,6 +924,54 @@ form.addEventListener('submit', async (ev) => {
   addEventListener('scroll', onovyty, { passive: true });
   addEventListener('resize', onovyty);
   onovyty();
+})();
+</script>
+
+<script>
+/* Маркер домальовується, щойно рядок зайшов в екран. Якщо рядок уже видно
+   при завантаженні (перший екран) — малюємо з невеликою затримкою, щоб
+   це читалось як рух руки, а не як готова картинка. */
+(() => {
+  const my = [...document.querySelectorAll('.m')];
+  if (!my.length) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    my.forEach(el => el.classList.add('mal'));
+    return;
+  }
+  const mo = new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      mo.unobserve(e.target);
+      const i = my.indexOf(e.target);
+      setTimeout(() => e.target.classList.add('mal'), 220 + (i < 3 ? i * 150 : 0));
+    });
+  }, { threshold: .6 });
+  my.forEach(el => mo.observe(el));
+})();
+
+/* Окрема сторінка «Дякую». Чинний обробник форми лишається як був: він
+   надсилає заявку, запалює Lead у Meta та SubmitForm у TikTok, кладе номер
+   у адресу (?zayavka=NN) і показує подяку в блоці #ok. Ми лише дочікуємось
+   цього моменту й переводимо людину на /dyakuyu.html?z=NN — Meta бачить
+   окрему адресу й може рахувати на ній конверсію.
+   Пауза 900 мс — щоб маячки пікселів встигли піти до переходу. Навіть якщо
+   якийсь не встигне, заявку дублює серверна подія з тим самим lead-<id>. */
+(() => {
+  const ok = document.getElementById('ok');
+  if (!ok) return;
+  let pishly = false;
+  const vyhid = () => {
+    if (pishly) return;
+    pishly = true;
+    let n = '';
+    try { n = new URL(location.href).searchParams.get('zayavka') || ''; } catch (e) {}
+    setTimeout(() => {
+      location.href = 'dyakuyu.html' + (n ? '?z=' + encodeURIComponent(n) : '');
+    }, 900);
+  };
+  new MutationObserver(() => {
+    if (ok.style.display === 'block') vyhid();
+  }).observe(ok, { attributes: true, attributeFilter: ['style'] });
 })();
 </script>
 </body>
