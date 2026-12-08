@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Формула знань · Міні-групи</title>
-<meta name="description" content="Підготовка до НМТ з математики в міні-групах до 10 учнів із кандидатом педагогічних наук. Двічі на тиждень наживо, 200 ₴ за заняття.">
+<meta name="description" content="Підготовка до НМТ з математики в міні-групах до 10 учнів із кандидатом педагогічних наук. Двічі на тиждень наживо. Перше заняття безкоштовно.">
 <link rel="canonical" href="https://grupy.formulaznan.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://grupy.formulaznan.com/">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="НМТ з математики в міні-групі до 10 учнів">
-<meta property="og:description" content="Двічі на тиждень наживо з кандидатом педагогічних наук. 200 ₴ за заняття.">
+<meta property="og:description" content="Двічі на тиждень наживо з кандидатом педагогічних наук. Перше заняття безкоштовно.">
 <meta property="og:image" content="https://grupy.formulaznan.com/img/hero.jpg">
 
 <!-- Meta Pixel. Той самий ID, що й dataset для Conversions API,
@@ -273,6 +273,12 @@ section.wrap>h2::before{content:"";display:block;width:58px;height:5px;
   color:#2A1412;background:linear-gradient(135deg,#FFE3A8,#D9A94C);
   border-radius:999px;padding:5px 13px;box-shadow:0 5px 14px rgba(181,132,43,.4)}
 
+.darom{display:flex;gap:11px;align-items:flex-start;margin-top:18px;max-width:470px;
+  padding:14px 17px;border-radius:14px;font-size:15.5px;line-height:1.5;
+  background:rgba(217,169,76,.16);border:1px solid rgba(217,169,76,.5)}
+.darom b{color:var(--vyno)}
+.darom.shyr{max-width:none;margin-top:20px}
+
 /* ---- заявка --------------------------------------------------------- */
 #form{scroll-margin-top:72px}
 .zayavka{margin-top:26px;display:grid;grid-template-columns:1fr;gap:28px;
@@ -430,7 +436,9 @@ form[hidden]{display:none}
       <li><span>🎥</span>Двічі на тиждень по годині — наживо</li>
       <li><span>📝</span>Пам'ятки, тести та імітації НМТ — на платформі</li>
     </ul>
-    <a class="btn reveal" href="#form">🔥 Забронювати місце <span class="arr">→</span></a>
+    <a class="btn reveal" href="#form">🔥 Записатися на заняття <span class="arr">→</span></a>
+    <p class="darom reveal"><span>🎁</span><span><b>Перше заняття — безкоштовно.</b>
+      Приходите на живе заняття з групою й дивитесь, чи підходить.</span></p>
     <div class="fakty reveal">
       <span>🗓 Графік <b>підберемо під вас</b></span>
       <span>💳 від <b>1 300 ₴</b> на місяць</span>
@@ -496,6 +504,8 @@ form[hidden]{display:none}
 <section class="wrap" id="prices">
   <h2 class="reveal">Ціна <span class="m">навчання</span></h2>
   <p class="dek reveal">Оплата щомісяця, наперед. Зупинитись можна будь-коли.</p>
+  <p class="darom shyr reveal"><span>🎁</span><span><b>Перше заняття — безкоштовно.</b>
+    Платити за місяць маєте сенс тільки тоді, коли воно вам підійшло.</span></p>
   <div class="tsiny reveal">
     <div class="pak">
       <div class="koly">Помісячно</div>
@@ -513,13 +523,13 @@ form[hidden]{display:none}
 
 <!-- 6. Одна заявка: що буде далі + форма -->
 <section class="wrap" id="form">
-  <h2 class="reveal">Забронювати <span class="m">місце</span></h2>
+  <h2 class="reveal">Перше заняття — <span class="m">безкоштовно</span></h2>
   <div class="zayavka reveal">
     <div>
       <p>Залиште номер — далі все просто:</p>
       <ul class="kroky">
         <li><div><b>Зателефонуємо</b><span>Подивимось рівень дитини й підберемо графік. Безкоштовно.</span></div></li>
-        <li><div><b>Надішлемо запис реального уроку</b><span>Побачите, як Валентина Іванівна веде групу, ще до того як щось вирішувати.</span></div></li>
+        <li><div><b>Перше заняття — безкоштовно</b><span>Запрошуємо на живе заняття з групою. Побачите, як Валентина Іванівна працює, ще до того як щось платити.</span></div></li>
       </ul>
     </div>
     <div>
@@ -536,12 +546,12 @@ form[hidden]{display:none}
             </select></div>
           <input type="hidden" id="fz_source" name="fz_source">
           <input type="hidden" id="landing_url" name="landing_url">
-          <button class="btn" type="submit" style="margin-top:6px">🚀 Забронювати місце <span class="arr">→</span></button>
+          <button class="btn" type="submit" style="margin-top:6px">🚀 Записатися на перше заняття <span class="arr">→</span></button>
           <p class="fine">Натискаючи кнопку, ви погоджуєтесь на обробку даних для зв'язку щодо навчання.</p>
         </form>
       <div class="ok" id="ok">
         <h3>🎉 Заявку прийнято</h3>
-        <p>Зателефонуємо найближчим часом і надішлемо запис реального уроку.
+        <p>Зателефонуємо найближчим часом і запросимо на перше заняття — безкоштовне.
           Якщо зручніше написати — @formula_znan в Instagram.</p>
       </div>
     </div>
@@ -610,12 +620,12 @@ form[hidden]{display:none}
     </form>
     <div class="ok">
       <h3 style="padding-right:0">🎉 Заявку прийнято</h3>
-      <p>Зателефонуємо найближчим часом, надішлемо запис уроку й підтвердимо знижку.</p>
+      <p>Зателефонуємо найближчим часом, запросимо на безкоштовне перше заняття й підтвердимо знижку.</p>
     </div>
   </div>
 </div>
 <div class="sticky-cta" id="stickyCta">
-  <a class="btn" href="#form">🔥 Забронювати місце <span class="arr">→</span>
+  <a class="btn" href="#form">🔥 Записатися безкоштовно <span class="arr">→</span>
 
 
 <script>
