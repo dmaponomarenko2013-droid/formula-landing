@@ -371,6 +371,14 @@ footer{border-top:1px solid var(--liniya);margin-top:clamp(30px,4vw,56px)}
   html{scroll-behavior:auto}
 }
 
+.zauvaha{margin-top:7px;font-size:13.5px;line-height:1.45;color:#B4442F}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#D9765F;
+  box-shadow:0 0 0 3px rgba(217,118,95,.18)}
+/* Після заявки скрипт ставить формі hidden. Без цього рядка наше власне
+   form{display:grid} перебивало службове [hidden] — і форма лишалась на
+   екрані поруч із подякою. */
+form[hidden]{display:none}
+
 .tajmer{display:flex;align-items:center;gap:12px;margin:15px 0 17px;padding:13px 16px;
   border-radius:13px;background:linear-gradient(130deg,rgba(94,42,32,.95),#3C1B15);
   color:#FFF3DE;box-shadow:0 10px 26px rgba(60,27,21,.3)}
@@ -790,12 +798,56 @@ const okBox = form.parentElement.querySelector('.ok');
 form.addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const data = Object.fromEntries(new FormData(form).entries());
-  if (!data.name.trim() || data.phone.replace(/\D/g, '').length < 9) {
-    const el = document.getElementById(!data.name.trim() ? 'name' : 'phone');
-    el.focus(); el.style.borderColor = '#E0796A';
-    setTimeout(() => el.style.borderColor = '', 1600);
+
+  // Підказка під тим полем, де помилка — у тій формі, яку саме надсилають.
+  const pidkazka = (pole, tekst) => {
+    let z = pole.parentElement.querySelector('.zauvaha');
+    if (!z) {
+      z = document.createElement('p');
+      z.className = 'zauvaha';
+      pole.parentElement.appendChild(z);
+    }
+    z.textContent = tekst;
+    pole.setAttribute('aria-invalid', 'true');
+    pole.focus();
+    pole.addEventListener('input', () => chysto(pole), { once: true });
+  };
+  const chysto = (pole) => {
+    const z = pole.parentElement.querySelector('.zauvaha');
+    if (z) z.remove();
+    pole.removeAttribute('aria-invalid');
+  };
+
+  const poleImya = form.querySelector('[name=name]');
+  const poleNomer = form.querySelector('[name=phone]');
+  chysto(poleImya); chysto(poleNomer);
+
+  if ((data.name || '').trim().length < 2) {
+    pidkazka(poleImya, 'Напишіть імʼя — щоб ми знали, як до вас звертатись.');
     return;
   }
+
+  /* Український номер: рівно 9 цифр після 380. Записати можна як завгодно —
+     0XX…, 380XX…, +380XX…, 80XX… або просто 9 цифр — зводимо до +380XXXXXXXXX.
+     Код оператора чи міста не може починатися з 0, 1 або 2, тому така перша
+     цифра — певна помилка. */
+  const nomer = (() => {
+    let c = (data.phone || '').replace(/\D/g, '');
+    if (c.startsWith('380')) c = c.slice(3);
+    else if (c.startsWith('80')) c = c.slice(2);
+    else if (c.startsWith('0')) c = c.slice(1);
+    return /^[3-9]\d{8}$/.test(c) ? '+380' + c : null;
+  })();
+
+  if (!nomer) {
+    const cyfr = (data.phone || '').replace(/\D/g, '').length;
+    pidkazka(poleNomer, cyfr
+      ? 'Схоже, в номері помилка: має бути 9 цифр після +380. Приклад: +380 67 123 45 67'
+      : 'Залиште номер телефону — ми на нього зателефонуємо.');
+    return;
+  }
+  poleNomer.value = nomer;
+  data.phone = nomer;
   const btn = form.querySelector('button');
   const label = btn.innerHTML;
   btn.disabled = true; btn.textContent = 'Надсилаємо…';
@@ -1061,8 +1113,10 @@ form.addEventListener('submit', async (ev) => {
    Пауза 900 мс — щоб маячки пікселів встигли піти до переходу. Навіть якщо
    якийсь не встигне, заявку дублює серверна подія з тим самим lead-<id>. */
 (() => {
-  const ok = document.getElementById('ok');
-  if (!ok) return;
+  // Стежимо за обома подяками — і на сторінці, і в спливному вікні:
+  // заявка з вікна так само має потрапити на сторінку «Дякую».
+  const vsi = [...document.querySelectorAll('.ok')];
+  if (!vsi.length) return;
   let pishly = false;
   const vyhid = () => {
     if (pishly) return;
@@ -1073,9 +1127,9 @@ form.addEventListener('submit', async (ev) => {
       location.href = 'dyakuyu.html' + (n ? '?z=' + encodeURIComponent(n) : '');
     }, 900);
   };
-  new MutationObserver(() => {
+  vsi.forEach(ok => new MutationObserver(() => {
     if (ok.style.display === 'block') vyhid();
-  }).observe(ok, { attributes: true, attributeFilter: ['style'] });
+  }).observe(ok, { attributes: true, attributeFilter: ['style'] }));
 })();
 </script>
 </body>
