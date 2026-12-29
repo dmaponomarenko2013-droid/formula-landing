@@ -92,6 +92,17 @@ input,select{font:inherit;color:var(--cream);background:var(--soft);
 input:focus,select:focus{outline:2px solid var(--gold-br);outline-offset:1px}
 select option{background:var(--wine);color:var(--cream)}
 
+/* вибір варіанта — видимі картки */
+.varianty{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:420px){.varianty{grid-template-columns:1fr}}
+.varianty button{font:inherit;font-weight:700;cursor:pointer;color:var(--cream);
+  background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  padding:13px 10px;text-align:center;transition:border-color .15s,background .15s}
+.varianty button:hover{border-color:var(--gold-br)}
+.varianty button[aria-pressed="true"]{background:var(--gold-br);border-color:var(--gold-br);
+  color:var(--wine)}
+.varianty button:focus-visible{outline:2px solid var(--gold-br);outline-offset:2px}
+
 /* кнопки */
 .btn{font-family:var(--disp);font-weight:600;font-size:15px;cursor:pointer;
   border-radius:13px;padding:13px 22px;border:1px solid var(--gold);
@@ -195,8 +206,8 @@ select option{background:var(--wine);color:var(--cream)}
 
   <div class="card" style="margin-top:20px">
     <div class="field">
-      <label for="f-variant">Варіант</label>
-      <select id="f-variant"></select>
+      <label>Варіант</label>
+      <div id="f-variant" class="varianty" role="radiogroup" aria-label="Варіант" data-val="0"></div>
     </div>
     <div class="field">
       <label for="f-imya">Імʼя</label>
@@ -286,6 +297,58 @@ const BUKVY=['А','Б','В','Г','Д'];
 const HVYLYN=60;                       // як на справжньому НМТ
 
 const VARIANTY=[{
+ id:'v1', nazva:'Варіант 1',
+ pytannya:[
+  {typ:'vybir',q:'Укажіть найменше спільне кратне чисел 24 і 36.',
+   o:['$6$','$12$','$48$','$72$','$144$'],ok:3},
+  {typ:'vybir',q:'Обчисліть значення виразу: $|2-\\sqrt{7}|+|\\sqrt{7}-5|$',
+   o:['$-3$','$3$','$2\\sqrt{7}-7$','$7-2\\sqrt{7}$','$3-2\\sqrt{7}$'],ok:1},
+  {typ:'vybir',q:'Подайте число $0{,}0000405$ у стандартному вигляді.',
+   o:['$4{,}05\\cdot10^{-4}$','$4{,}05\\cdot10^{-5}$','$4{,}05\\cdot10^{-6}$','$40{,}5\\cdot10^{-6}$','$0{,}405\\cdot10^{-4}$'],ok:1},
+  {typ:'vybir',q:'Спростіть вираз: $(a^{-4})^{3}\\cdot a^{15}:a^{-2}$',
+   o:['$a$','$a^{5}$','$a^{-5}$','$a^{-29}$','$a^{25}$'],ok:1},
+  {typ:'vybir',q:'Обчисліть значення виразу: $\\sqrt[3]{-27}+\\sqrt[4]{81}-(\\sqrt{5})^{2}$',
+   o:['$-5$','$5$','$-11$','$1$','$-3$'],ok:0},
+  {typ:'vybir',q:'Укажіть вираз, тотожно рівний многочлену $4x^{2}-12xy+9y^{2}$',
+   o:['$(2x-9y)^{2}$','$(4x-3y)^{2}$','$(2x-3y)(2x+3y)$','$(2x-3y)^{2}$','$(2x+3y)^{2}$'],ok:3},
+  {typ:'vybir',q:'Скоротіть дріб: $\\dfrac{m^{2}-16}{3m+12}$',
+   o:['$\\dfrac{m-4}{3}$','$\\dfrac{m+4}{3}$','$\\dfrac{m-16}{3}$','$m-4$','$\\dfrac{4-m}{3}$'],ok:0},
+  {typ:'vybir',q:'Укажіть область допустимих значень змінної $x$ у виразі: $\\log_{5}(10-2x)$',
+   o:['$(-\\infty;\\,5)$','$(5;\\,+\\infty)$','$(-\\infty;\\,5]$','$(-\\infty;\\,2)$','$(0;\\,5)$'],ok:0},
+  {typ:'vybir',q:'Обчисліть: $\\log_{3}54-\\log_{3}2$',
+   o:['$2$','$3$','$4$','$27$','$9$'],ok:1},
+  {typ:'vybir',q:'Спростіть тригонометричний вираз: $1-\\sin^{2}\\alpha-\\cos^{2}\\alpha+\\operatorname{tg}\\alpha\\cdot\\operatorname{ctg}\\alpha$',
+   o:['$0$','$1$','$2$','$-1$','$2\\sin^{2}\\alpha$'],ok:1},
+  {typ:'vybir',q:'Ціну товару спочатку підвищили на 20%, а потім нову ціну знизили на 20%. Як змінилася початкова ціна товару?',
+   o:['не змінилася','зменшилася на 4%','збільшилася на 4%','зменшилася на 2%','збільшилася на 2%'],ok:1},
+  {typ:'vybir',q:'Спростіть вираз: $\\sqrt{a^{2}}+\\sqrt[3]{a^{3}}$, якщо $a<0$',
+   o:['$2a$','$-2a$','$0$','$a^{2}$','$-a$'],ok:2},
+  {typ:'vybir',q:'Обчисліть: $\\dfrac{2\\sin15^\\circ\\cdot\\cos15^\\circ}{\\cos60^\\circ}$',
+   o:['$0{,}5$','$1$','$2$','$\\sqrt{3}$','$0{,}25$'],ok:1},
+  {typ:'vybir',q:'Укажіть проміжок, якому належить значення виразу: $8^{2/3}+25^{-0{,}5}$',
+   o:['$(0;\\,2)$','$[2;\\,4)$','$[4;\\,5)$','$[5;\\,7)$','$[7;\\,9)$'],ok:2},
+  {typ:'vybir',q:'Перший майстер може виконати замовлення за 12 годин, а другий — за 6 годин. За скільки годин вони виконають це замовлення, працюючи разом?',
+   o:['3 год','4 год','4,5 год','9 год','18 год'],ok:1},
+
+  {typ:'vidpovidnist',q:'Установіть відповідність між числовим виразом (1–3) та його значенням (А–Д).',
+   livi:['$1{,}4:0{,}07-18{,}5$','$\\left(\\dfrac{3}{4}+\\dfrac{1}{6}\\right)\\cdot12$','$5-2\\dfrac{2}{3}:\\dfrac{4}{9}$'],
+   pravi:['$-1$','$1{,}5$','$11$','$13$','$2{,}5$'],
+   ok:[1,2,0]},
+  {typ:'vidpovidnist',q:'Установіть відповідність між алгебраїчним виразом (1–3) та тотожно рівним йому виразом (А–Д) при всіх допустимих значеннях змінних.',
+   livi:['$\\dfrac{x^{3}-8}{x^{2}+2x+4}$','$\\dfrac{x^{2}-4}{x+2}+4$','$(x-2)^{2}+4x$'],
+   pravi:['$x+2$','$x-2$','$x^{2}+4$','$x^{2}-4$','$x+6$'],
+   ok:[1,0,2]},
+  {typ:'vidpovidnist',q:'Установіть відповідність між виразом (1–3) та його числовим значенням (А–Д).',
+   livi:['$7^{\\log_{7}5}+\\log_{2}16$','$\\sin\\dfrac{\\pi}{6}+\\cos\\dfrac{\\pi}{3}$','$\\log_{0{,}5}8$'],
+   pravi:['$-3$','$1$','$3$','$9$','$11$'],
+   ok:[3,1,0]},
+
+  {typ:'korotka',q:'Число $M$ при діленні на 9 дає остачу 5. Яку остачу при діленні на 9 дасть число $2M+7$?',ok:8},
+  {typ:'korotka',q:'Обчисліть значення виразу: $\\dfrac{(\\sqrt{13}-\\sqrt{5})(\\sqrt{13}+\\sqrt{5})}{4}+3^{-1}\\cdot18$',ok:8},
+  {typ:'korotka',q:'Автомобіль проїхав 180 км зі швидкістю 90 км/год, а наступні 120 км — зі швидкістю 40 км/год. Знайдіть середню швидкість автомобіля (у км/год) на всьому шляху.',ok:60},
+  {typ:'korotka',q:'Обчисліть значення виразу: $4\\sin^{2}\\alpha-3$, якщо $\\cos^{2}\\alpha=0{,}75$',ok:-2}
+ ]
+},{
  id:'v2', nazva:'Варіант 2',
  pytannya:[
   {typ:'vybir',q:'Яку цифру потрібно поставити замість зірочки в записі чотирицифрового числа $\\overline{47{*}2}$, щоб воно ділилося націло на 9?',
@@ -336,6 +399,58 @@ const VARIANTY=[{
   {typ:'korotka',q:'Знайдіть значення виразу $\\dfrac{a^{2}-6a+9}{a^{2}-9}:\\dfrac{a-3}{2a+6}$, якщо $a=12{,}5$.',ok:2},
   {typ:'korotka',q:'Катер пройшов 36 км за течією річки за 1,5 год, а зворотний шлях проти течії — за 2 год. Знайдіть швидкість течії річки (у км/год).',ok:3},
   {typ:'korotka',q:'Обчисліть значення виразу: $\\log_{2}\\left(\\log_{3}81\\right)+5^{\\,2\\log_{5}3}$',ok:11}
+ ]
+},{
+ id:'v3', nazva:'Варіант 3',
+ pytannya:[
+  {typ:'vybir',q:'Скільки всього цілих чисел задовольняють нерівність $|x|\\le 4{,}2$?',
+   o:['$4$','$5$','$8$','$9$','$10$'],ok:3},
+  {typ:'vybir',q:'Обчисліть значення виразу: $3{,}6:0{,}09-25\\cdot0{,}8$',
+   o:['$20$','$38$','$-16$','$2$','$39{,}8$'],ok:0},
+  {typ:'vybir',q:'Укажіть вираз, значення якого є найбільшим.',
+   o:['$3^{-2}$','$(-3)^{-2}$','$-3^{-2}$','$\\left(\\dfrac{1}{3}\\right)^{-2}$','$-\\left(\\dfrac{1}{3}\\right)^{-2}$'],ok:3},
+  {typ:'vybir',q:'Визначте степінь одночлена: $-5a^{4}b^{2}c$',
+   o:['$5$','$6$','$7$','$8$','$-5$'],ok:2},
+  {typ:'vybir',q:'Обчисліть: $\\sqrt[5]{32\\cdot243}$',
+   o:['$5$','$6$','$8$','$12$','$18$'],ok:1},
+  {typ:'vybir',q:'Спростіть вираз: $(2a-5)(2a+5)-4a(a-2)$',
+   o:['$8a-25$','$-8a-25$','$8a+25$','$8a^{2}-25$','$-8a+25$'],ok:0},
+  {typ:'vybir',q:'Укажіть усі допустимі значення змінної $y$ у виразі: $\\dfrac{y+3}{y^{2}-25}$',
+   o:['$y\\ne5$','$y\\ne-3$','$y\\ne5,\\ y\\ne-5$','$y\\ne25$','будь-яке число'],ok:2},
+  {typ:'vybir',q:'Знайдіть значення виразу: $\\log_{0{,}2}25$',
+   o:['$2$','$-2$','$0{,}5$','$-0{,}5$','$5$'],ok:1},
+  {typ:'vybir',q:'Спростіть вираз: $\\dfrac{\\log_{4}27}{\\log_{4}3}$',
+   o:['$3$','$9$','$24$','$\\dfrac{1}{3}$','$\\log_{4}24$'],ok:0},
+  {typ:'vybir',q:'Обчисліть: $\\sin135^\\circ\\cdot\\cos45^\\circ$',
+   o:['$0{,}5$','$-0{,}5$','$1$','$\\dfrac{\\sqrt{2}}{2}$','$-1$'],ok:0},
+  {typ:'vybir',q:'Магазин продає блокноти по 25 грн за штуку або упаковками по 4 блокноти за 85 грн. Яку найменшу суму (у грн) потрібно заплатити за 11 таких блокнотів?',
+   o:['220 грн','240 грн','245 грн','255 грн','275 грн'],ok:2},
+  {typ:'vybir',q:'Обчисліть значення виразу: $\\sqrt{5^{2}-3^{2}}+\\sqrt[3]{-64}$',
+   o:['$0$','$8$','$-2$','$2$','$-8$'],ok:0},
+  {typ:'vybir',q:'Спростіть тригонометричний вираз: $\\dfrac{\\sin^{2}\\alpha-1}{1-\\cos^{2}\\alpha}$',
+   o:['$\\operatorname{tg}^{2}\\alpha$','$-\\operatorname{tg}^{2}\\alpha$','$\\operatorname{ctg}^{2}\\alpha$','$-\\operatorname{ctg}^{2}\\alpha$','$1$'],ok:3},
+  {typ:'vybir',q:'Порівняйте числа $m=0{,}4^{1/3}$ та $n=0{,}4^{0{,}5}$',
+   o:['$m>n$','$m<n$','$m=n$','порівняти неможливо','$m+n=0$'],ok:0},
+  {typ:'vybir',q:'Маса розчину солі становить 250 г, а концентрація солі в ньому дорівнює 12%. Скільки грамів води міститься в цьому розчині?',
+   o:['30 г','200 г','220 г','238 г','240 г'],ok:2},
+
+  {typ:'vidpovidnist',q:'Установіть відповідність між дією зі степенями (1–3) та результатом обчислення (А–Д).',
+   livi:['$2^{8}\\cdot4^{-3}$','$(3^{5})^{-2}:3^{-12}$','$5^{6}\\cdot0{,}2^{5}$'],
+   pravi:['$0{,}2$','$4$','$5$','$9$','$16$'],
+   ok:[1,3,2]},
+  {typ:'vidpovidnist',q:'Установіть відповідність між многочленом (1–3) та його розкладом на множники (А–Д).',
+   livi:['$9x^{2}-1$','$x^{3}+27$','$x^{2}-8x+16$'],
+   pravi:['$(x-4)^{2}$','$(x+3)(x^{2}-3x+9)$','$(3x-1)(3x+1)$','$(x-3)(x^{2}+3x+9)$','$(9x-1)(9x+1)$'],
+   ok:[2,1,0]},
+  {typ:'vidpovidnist',q:'Установіть відповідність між виразом (1–3) та проміжком (А–Д), якому належить його значення.',
+   livi:['$\\log_{2}10$','$2\\cos60^\\circ+4\\sin30^\\circ$','$\\sqrt{29}-1$'],
+   pravi:['$(1;\\,2)$','$(2;\\,3]$','$(3;\\,4)$','$(4;\\,5)$','$(5;\\,6)$'],
+   ok:[2,1,3]},
+
+  {typ:'korotka',q:'У двох кошиках було порівну яблук. Після того як із першого кошика переклали у другий 12 яблук, у другому кошику стало в 3 рази більше яблук, ніж залишилося в першому. Скільки яблук було в кожному кошику спочатку?',ok:24},
+  {typ:'korotka',q:'Обчисліть значення виразу: $(2{,}5\\cdot10^{4})\\cdot(3{,}2\\cdot10^{-3})+120$',ok:200},
+  {typ:'korotka',q:'Знайдіть значення виразу: $\\dfrac{x-5}{x^{2}-10x+25}-\\dfrac{1}{x+5}$, якщо $x=15$',ok:0.05},
+  {typ:'korotka',q:'Обчисліть значення виразу: $6\\cos2\\alpha$, якщо $\\sin\\alpha=0{,}4$',ok:4.08}
  ]
 }];
 
@@ -400,9 +515,17 @@ function zapamyataty(){
 
 /* ───────── старт ───────── */
 function budStart(){
-  $('#f-variant').innerHTML=VARIANTY.map((v,k)=>
-    '<option value="'+k+'">'+v.nazva+'</option>').join('');
-  if(VARIANTY.length<2){$('#f-variant').parentElement.hidden=true;$('#again-new').hidden=true;}
+  const vb=$('#f-variant');
+  vb.innerHTML=VARIANTY.map((v,k)=>
+    '<button type="button" role="radio" data-k="'+k+'" aria-pressed="'+(k===0)+'" '+
+    'aria-checked="'+(k===0)+'">'+v.nazva+'</button>').join('');
+  vb.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    vb.dataset.val=b.dataset.k;
+    vb.querySelectorAll('button').forEach(x=>{
+      const on=x===b; x.setAttribute('aria-pressed',on); x.setAttribute('aria-checked',on);});
+  });
+  if(VARIANTY.length<2){vb.parentElement.hidden=true;$('#again-new').hidden=true;}
   zgadaty();
   const perev=()=>{$('#go').disabled=!$('#f-imya').value.trim()||!$('#f-grupa').value.trim();};
   $('#f-imya').addEventListener('input',perev);
@@ -412,7 +535,7 @@ function budStart(){
 }
 
 function pochaty(){
-  V=VARIANTY[+$('#f-variant').value||0];
+  V=VARIANTY[+$('#f-variant').dataset.val||0];
   P=V.pytannya;
   stan.imya=$('#f-imya').value.trim();
   stan.grupa=$('#f-grupa').value.trim();
@@ -535,7 +658,7 @@ function startTaymer(){
 
 /* ───────── підрахунок ───────── */
 function chyslo(s){
-  const n=parseFloat(String(s).replace(',','.').replace(/\s/g,''));
+  const n=parseFloat(String(s).replace(',','.').replace(/[−–—]/g,'-').replace(/\s/g,''));
   return Number.isFinite(n)?n:null;
 }
 
